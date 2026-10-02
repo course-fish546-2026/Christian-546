@@ -1,7 +1,7 @@
 ---
 title: "Week 00 — Repository and shell setup"
-author: "<your name>"
-date: today
+author: "Grant Christian"
+date: 10/1/26
 ---
 
 ## 1. This week's analysis
@@ -25,15 +25,20 @@ Platform: my own computer (macOS / Windows / Linux: ___). Git version: ___.
 ## 2. Reflection questions
 
 1. Which tasks belong on my own computer, which on Raven, and which on Hyak? 
+Tasks that use smaller file sizes, quick edits, or pushing and commiting to GitHub are tasks for my own computer while Raven and Hyak 
+are for larger computational tasks that might need to run overnight. Hyak is the most powerful of the computing clusters so it is 
+most useful for the largest analyses and data sets. 
+
 2. One workflow habit I want to make automatic this quarter: 
+Making sure I am saving my R work alongside commiting my code to GitHub often enough that I don't lose progress when I inevitably break something in relation to my code. I want to especially make sure I am doing this when using large datasets through Raven or Hyak. 
 
 ## 3. Project progress
 
-Draft project idea (one or two sentences): 
+I am hoping to work with a whole genome dataset for Herring in Puget Sound. I'm not especially sure what that details are at this moment but I will have further access to the data later next week. 
 
 ## 4. Where I'm stuck
 
-None / ___
+I'm not currently stuck anywhere but am definitely still figuring out the process of utilizing GitHub through RStudio. 
 
 ## 5. Next week
 
