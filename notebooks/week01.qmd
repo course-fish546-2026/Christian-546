@@ -1,0 +1,51 @@
+---
+title: "Week 01 — Getting Started"
+author: "Grant Christian"
+date: 10/9/26
+---
+
+<!--
+Before you push, check:
+  [ ] this .qmd AND its rendered .html are both committed
+  [ ] rendered from a clean session (Session > Restart R, then Render)
+  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
+  [ ] tables and figures are saved under output/weekNN/, not only printed here
+  [ ] nothing under data/raw/ is committed
+  [ ] software, platform, and container/environment are named
+  [ ] the commit link is posted as a comment on your Project Proposal issue
+Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
+-->
+
+## 1. This week's analysis
+Web Blast in NCBI
+Query File: data/week01/query.fasta
+Blast Program: BlastN 2.17.0
+Database: Core Nucleotide BLAST database (10/6/26)
+Top Hit: Chilatherina alleni (Allen's rainbowfish) (ray-finned fishes)
+Percent Identity: 86.27% Query Coverage: 100% e-value: 6e-146
+The result does make biological sense as this query had 100% query coverage and an e-value of 6e-146 indicating strong statistical support. The percent identity was 86% meaning its possible the unknown sample could not be an exact match to this species, but rather assignment to a closely related organism.
+
+
+## 2. Reflection questions
+1. What does BLAST compare, and what do percent identity, query coverage, and e-value each contribute?
+Blast compares a query sequence against a database so assess similarity. Percent identity refers to the matching percentage of pairs between your query and the database.
+Query coverage is the percentage of length of your query vs the library. E-Value is a measure of statistical significance for the chance your sequence would match a library
+based purely on chance,
+2. Why can the top BLAST hit be misleading?
+A top BLAST hit can be misleading because it is short and can match a variety of similar species or sequences depending on what sequence you are using. A top hit can point
+you in the right direction in terms of a species match but it can be misleading when matching much deeper.
+3. What will be the endpoint of your quarter project if everything goes well?
+A whole genome sequence for a population of herring in Oro Bay in South Puget Sound.
+
+## 3. Project progress
+I talked with Lorenz about accessing the herring genetic dataset and am looking to get access next week. I still am unsure exactly what the analysis will look like or what the end goal will be. I'm hoping to have these conversations soon. 
+
+## 4. Where I'm stuck
+
+<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+
+## 5. Next week
+
+<!-- One to three concrete, one-week-sized goals. -->
+
+- 
