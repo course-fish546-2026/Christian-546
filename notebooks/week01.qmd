@@ -42,10 +42,10 @@ I talked with Lorenz about accessing the herring genetic dataset and am looking 
 
 ## 4. Where I'm stuck
 
-<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+For some reason my commits are no longer sending to my original repository in GitHub they started a new repository, I'm trying to figure out why.
 
 ## 5. Next week
 
-<!-- One to three concrete, one-week-sized goals. -->
-
+1. Continue learning GitHub and fix my issue with two repositories
+2. Obtain my data and get an idea of what I'm trying to do with it
 - 
