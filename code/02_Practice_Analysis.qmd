@@ -1,0 +1,32 @@
+---
+title: "Week 2 Analysis"
+editor: visual
+---
+
+First step is to pull data into Raven. Go to Roberts Lab portal and copy link as address.
+http://owl.fish.washington.edu/nightingales/O_lurida/20160203_mbdseq/zr1394_1_s6_R1.fastq.gz
+
+```{bash}
+cd ../data/raw
+curl -O http://owl.fish.washington.edu/nightingales/O_lurida/20160203_mbdseq/zr1394_1_s6_R1.fastq.gz
+
+```
+```{bash}
+gunzip ../data/raw/zr1394_1_s6_R1.fastq.gz
+
+```
+```{bash}
+```
+
+
+```{bash}
+head ../data/raw/zr1394_1_s6_R1.fastq
+```
+
+```{bash}
+ls /home/shared
+/home/shared/FastQC-0.12.1/fastqc 
+../data/raw/zr1394_1_s6_R1.fastq
+```
+
+
