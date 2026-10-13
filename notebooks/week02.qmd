@@ -3,20 +3,6 @@ title: "Week 02 — Raw Reads, FASTQ, QC, and Trimming"
 author: "Grant Christian"
 date: 10/16/26
 ---
-
-```{=html}
-<!--
-Before you push, check:
-  [ ] this .qmd AND its rendered .html are both committed
-  [ ] rendered from a clean session (Session > Restart R, then Render)
-  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
-  [ ] tables and figures are saved under output/weekNN/, not only printed here
-  [ ] nothing under data/raw/ is committed
-  [ ] software, platform, and container/environment are named
-  [ ] the commit link is posted as a comment on your Project Proposal issue
-Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
--->
-```
 ## 1. This week's analysis
 1) First step is to pull practice data into Raven. Go to Roberts Lab portal and copy link as address. http://owl.fish.washington.edu/nightingales/O_lurida/20160203_mbdseq/zr1394_1\_s6_R1.fastq.gz
 
@@ -35,33 +21,40 @@ gunzip ../data/raw/zr1394_1_s6_R1.fastq.gz
 head ../data/raw/zr1394_1_s6_R1.fastq
 ```
 
+``{bash}
+ls /home/shared
+/home/shared/FastQC-0.12.1/fastqc 
+../data/raw/zr1394_1_s6_R1.fastq
+```
+
 2) A small table of samples and read counts.
 ![](images/Week2TableScreenshot.png)
 
+Also available under "Week 2 Practice Outputs"
+
 3) Before and after QC evidence if trimming was performed.
-NA trimming not needed.
+NA trimming not performed.
 
 4)Write a one-paragraph decision.
-I feel comfortable continuing with this analysis
+I feel comfortable continuing with this analysis as the per base sequence quality was high throughout all 50 base pair reads. The only issue that popped up was the per base sequence content which included a much higher percentage of C's than G's towards the beginning of the base pairs. These could be potential primers that need to be trimmed out but it would require more investigation about what primers were used on this dataset. Interestingly there were also some sequence length distributions that were a couple base pairs short of the average (51). It would be interesting to further investigate what is going on there. 
 
 ## 2. Reflection questions
 1) What does a per-base quality plot tell you, and what does it not tell you?
+A per-base quality plot can tell you the range and quality values assosciated with each position in the FastQ file. The y-axis shows the quality scores (phred score) where a 30 has a 99.9% accuracy rate. This report doesn't tell you specific base pair genotypes, or give any context with regards to contamination of your sample read. 
 
 2) When is trimming useful, and when might it remove useful information?
+Trimming is useful to remove primers or adapters that have replicated themselves in a read. It can also be useful for removing bas quality reads that have low confidence intervals and thus shouldn't be involved in the analysis. 
 
-3) For your project, name the raw input format, the first QC step, and the first downstream analysis step.
-
+3) For my project I will be using rad seq data from an Illumina sequencer. The first QC step will be to check FastQC to ensure that the reads are usable and to identify what trimming needs to occur. In terms of downstream analysis I think it would be useful to conduct a PCA analysis to compare my differing samples. 
 
 ## 3. Project progress
-
-<!-- What moved this week, with links to commits, files, or figures. -->
+I'm very close to acquiring my data. It will be a dataset of rad sequences from eel grass in perennial and annual populations at differing ends of a bay in Washington state. 
 
 ## 4. Where I'm stuck
-
-<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+I'm confused about the trimming process and how to do it on Raven. 
 
 ## 5. Next week
-
-<!-- One to three concrete, one-week-sized goals. -->
+1) Get data as a file and run it through FastQC
+2) Try and obtain more information about how it was sequenced and next steps for analysis.
 
 -   
