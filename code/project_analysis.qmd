@@ -1,0 +1,37 @@
+---
+title: "Seagrass Genetic Analysis"
+editor: visual
+---
+
+First step is to look at data given to me.
+
+```{bash}
+head ../data/raw/project_data/Zmarina_668_v2.0.fa
+```
+Data QC. Looking at the checksum.
+```{bash}
+md5sum ../data/raw/project_data/Zmarina_668_v2.0.fa
+```
+
+Now running FastQC on one Seagrass data file. The first line of code looks at all programs on raven and then the next line chooses the fastq program and runs it on the file.
+```{bash}
+ls /home/shared/ 
+/home/shared/FastQC-0.12.1/fastqc ../data/raw/project_data/fastq_reads/NA0106.1.fq
+```
+Based on the FastQC report I want to trim off the first 8 base pairs due to an adapter/primer being present. This first code tells me what the program does.
+```{bash}
+/home/shared/fastp -h
+```
+Now this code takes off the first 10 base pairs and writes the result out as a file under the -o directory.
+```{bash}
+/home/shared/fastp \
+-f 10 \
+-i ../data/raw/project_data/fastq_reads/NA0106.1.fq \
+-o ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
+```
+Now I want to check to see how that trimming turned out
+```{bash}
+/home/shared/FastQC-0.12.1/fastqc \
+../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
+```
+Looks good we removed the first 10 base pairs.
