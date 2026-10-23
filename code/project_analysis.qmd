@@ -45,6 +45,9 @@ bwa index ${genome}
 bwa mem -t 8 ${genome} ${sample} \
   | samtools view -b -q 30 \
   | samtools sort -@ 8\
+  |samtools index \
+  ../output/project_slice_output/NA0106.1.trimmed.sub.bam
+```
   -o ../output/project_slice_output/NA0106.1.trimmed.sub.bam
   
 ```
@@ -53,5 +56,4 @@ Now that the bam file is in our project_slice_output directory we can continue t
 ```{bash}
 samtools index ../output/project_slice_output/NA0106.1.trimmed.sub.bam
 ```
-Now we have 
-!
+add a for-loop for the bottom genome and sample process
