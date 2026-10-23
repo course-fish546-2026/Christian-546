@@ -2,9 +2,7 @@
 title: "Seagrass Genetic Analysis"
 editor: visual
 ---
-
 First step is to look at data given to me.
-
 ```{bash}
 head ../data/raw/project_data/Zmarina_668_v2.0.fa
 ```
@@ -12,7 +10,6 @@ Data QC. Looking at the checksum.
 ```{bash}
 md5sum ../data/raw/project_data/Zmarina_668_v2.0.fa
 ```
-
 Now running FastQC on one Seagrass data file. The first line of code looks at all programs on raven and then the next line chooses the fastq program and runs it on the file.
 ```{bash}
 ls /home/shared/ 
@@ -25,7 +22,7 @@ Based on the FastQC report I want to trim off the first 8 base pairs due to an a
 Now this code takes off the first 10 base pairs and writes the result out as a file under the -o directory.
 ```{bash}
 /home/shared/fastp \
--f 10 \
+-f 6 \
 -i ../data/raw/project_data/fastq_reads/NA0106.1.fq \
 -o ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 ```
@@ -34,4 +31,27 @@ Now I want to check to see how that trimming turned out
 /home/shared/FastQC-0.12.1/fastqc \
 ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 ```
-Looks good we removed the first 10 base pairs.
+Looks good we removed the first 6 base pairs.
+
+Okay now we want to use BWA to align our practice sample with our reference genome and Samtools to align it. This first code chunk established my reference genome and my singular trimmed file then aligns the trimmed file to the reference. Samtools then maps it. Then the output is a bam file which is a binary version of a sam file (smaller) in the project_slice_output folder.
+1) VIEW: This subcommand is used to convert between SAM and BAM file formats, filter alignments, and extract specific reads or regions from the input files. It can also output only alignments with specific flags, such as mapped or unmapped reads.
+2) SORT: This subcommand sorts alignments by their chromosomal coordinates. Sorting is essential for many downstream analyses, as it enables faster access to specific regions of interest and ensures compatibility with other tools.
+```{bash}
+genome=../data/raw/project_data/Zmarina_668_v2.0.fa
+sample=../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
+mkdir -p ../output/project_slice_output
+
+bwa index ${genome}
+bwa mem -t 8 ${genome} ${sample} \
+  | samtools view -b -q 30 \
+  | samtools sort -@ 8\
+  -o ../output/project_slice_output/NA0106.1.trimmed.sub.bam
+  
+```
+Now that the bam file is in our project_slice_output directory we can continue to use the sam tools index function:
+3) INDEX - This subcommand creates an index file for a sorted BAM file. Indexing allows for efficient random access to specific regions in the BAM file, which is crucial for tools that perform region-based analyses. 
+```{bash}
+samtools index ../output/project_slice_output/NA0106.1.trimmed.sub.bam
+```
+Now we have 
+!
