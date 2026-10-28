@@ -17,7 +17,7 @@ Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entr
 -->
 
 ## 1. This week's analysis
-See my code at: 
+See my weeks code at: https://github.com/course-fish546-2026/Christian-546/blob/main/code/practice_codes/04_rnaseq_differentialexpression.qmd
 
 Record data provenance and read the sample metadata carefully. Which columns are the design?
 - Data provenance: "https://raw.githubusercontent.com/RobertsLab/paper-tanner-crab/master/analyses/kallisto-0812/kallisto-0812.isoform.counts.matrix
