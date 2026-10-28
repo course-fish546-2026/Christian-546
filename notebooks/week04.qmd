@@ -45,6 +45,7 @@ How many transcripts are significant now? Why might that number differ from the 
 3. If your project is not RNA-seq, what is the equivalent of a count matrix and a results table in your workflow?
 
 ## 3. Project progress
+Comparing this weeks work to my project, I am not doing any RNA-seq work but the steps for my analysis are very similar. My raw inputs are Fastq reads of seagrass populations in a similar 2 categories (perennial or annual, and north or south). My analysis ready table will be aligned and mapped rad seq reads. My summary step will be a PCA plot. My biological interpretation will be a seeing if perennial/annual or north/south plants are more closely related. 
 
 <!-- What moved this week, with links to commits, files, or figures. -->
 
