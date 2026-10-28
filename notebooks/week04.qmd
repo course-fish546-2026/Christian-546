@@ -1,0 +1,59 @@
+---
+title: "Week 04 — RNA-Seq and Differential Expressions"
+author: "Grant Christian"
+date: 10/30/26
+---
+
+<!--
+Before you push, check:
+  [ ] this .qmd AND its rendered .html are both committed
+  [ ] rendered from a clean session (Session > Restart R, then Render)
+  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
+  [ ] tables and figures are saved under output/weekNN/, not only printed here
+  [ ] nothing under data/raw/ is committed
+  [ ] software, platform, and container/environment are named
+  [ ] the commit link is posted as a comment on your Project Proposal issue
+Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
+-->
+
+## 1. This week's analysis
+See my code at: 
+
+Record data provenance and read the sample metadata carefully. Which columns are the design?
+- Data provenance: "https://raw.githubusercontent.com/RobertsLab/paper-tanner-crab/master/analyses/kallisto-0812/kallisto-0812.isoform.counts.matrix
+- Design are cold/warm and uninfected/infected 
+
+Load the count matrix and metadata; confirm that sample names match.
+
+Check sample structure with a diagnostic plot (PCA or sample-distance heatmap).
+
+Run a simple differential-expression workflow with the scaffold.
+
+Save output/week04/dge-results.csv, the diagnostic plot, and one focused figure or table (an MA plot, a volcano plot, or a handful of genes).
+- See output/week_4_outputs for PCA plot, MA plot, and differentiated gene expression csv.
+
+Write a caveats paragraph about design, sample size, and biological interpretation.
+- This data looks at Tanner crabs and their infection status in both cold and warm temperatures. In terms of differentiated expression the infected crabs showed a much higher number of significant differences in gene expression with 1,166 compared to just 113 when comparing temperatures. It would seem to me that this is a small proportion of the total samples that are expressing gene differentiation based upon temperature (this might not be correct). Design wise, the small number of categories (warm, cold, uninfected, infected) allow for simple comparisons across conditons but limit the overall size of the sample to only 4 conditions making statistical significance much harder to find. 
+
+How many transcripts are significant now? Why might that number differ from the infection-only model?
+ - Now there are only 368, less than just infection at 1,166. I think this is because adding a secondary variable decreases the degrees of freedom of the sample as n=4 - perameters(2)+1=3 = 1 degree of freedom.
+
+
+## 2. Reflection questions
+1. Why is sample metadata as important as the count matrix?
+2. What is the difference between statistical significance and biological importance in differential expression?
+3. If your project is not RNA-seq, what is the equivalent of a count matrix and a results table in your workflow?
+
+## 3. Project progress
+
+<!-- What moved this week, with links to commits, files, or figures. -->
+
+## 4. Where I'm stuck
+
+<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+
+## 5. Next week
+
+<!-- One to three concrete, one-week-sized goals. -->
+
+- 
