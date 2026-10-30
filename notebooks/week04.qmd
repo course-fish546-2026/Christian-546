@@ -41,20 +41,21 @@ How many transcripts are significant now? Why might that number differ from the 
 
 ## 2. Reflection questions
 1. Why is sample metadata as important as the count matrix?
+- Sample metadata tells you information about the variables involved, what is being manipulated, and how the outcomes were measured. A count matrix often fails to tell you many of those things and can keep you guessing with regards to experimental design. Count matrix also fails to tell you how samples were processed while that information should be included in the metadata.
+
 2. What is the difference between statistical significance and biological importance in differential expression?
+- Statistical significance shows if an observed phenomenon didn't occur by chance, while biological importance refers to an effect on a real population. You can have statistical significance and not be biologically important and vice versa. The important thing to keep in mind here is sample size and its effects on statistical significance. 
 3. If your project is not RNA-seq, what is the equivalent of a count matrix and a results table in your workflow?
+- The equivalent in my work would be a genotype matrix.
 
 ## 3. Project progress
-Comparing this weeks work to my project, I am not doing any RNA-seq work but the steps for my analysis are very similar. My raw inputs are Fastq reads of seagrass populations in a similar 2 categories (perennial or annual, and north or south). My analysis ready table will be aligned and mapped rad seq reads. My summary step will be a PCA plot. My biological interpretation will be a seeing if perennial/annual or north/south plants are more closely related. 
+Comparing this weeks work to my project, I am not doing any RNA-seq work but the steps for my analysis are very similar. My raw inputs are Fastq reads of seagrass populations in a similar 2 categories (perennial or annual, and north or south). My analysis ready table will be a genotype matrix. My summary step will be a PCA plot. My biological interpretation will be a seeing if perennial/annual or north/south plants are more closely related. 
 
-<!-- What moved this week, with links to commits, files, or figures. -->
+In terms of code this week I talked a lot with Bryan about adding in for-loops to run multiple samples at once in the same code. I want to add this in to my code next week. 
 
 ## 4. Where I'm stuck
-
-<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+None
 
 ## 5. Next week
-
-<!-- One to three concrete, one-week-sized goals. -->
-
-- 
+- Add in for loops to run a small subset of samples to test my code
+- Learn more about a genome matrix which will be the equivilant step in my analysis to this weeks
