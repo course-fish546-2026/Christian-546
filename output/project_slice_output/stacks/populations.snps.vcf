@@ -1,0 +1,525 @@
+##fileformat=VCFv4.2
+##fileDate=20261104
+##source="Stacks v2.68"
+##contig=<ID=Chr01,length=42612672>
+##contig=<ID=Chr02,length=40099171>
+##contig=<ID=Chr03,length=39935026>
+##contig=<ID=Chr04,length=34618966>
+##contig=<ID=Chr05,length=32617008>
+##contig=<ID=Chr06,length=29411071>
+##contig=<ID=scaffold_7,length=9115163>
+##contig=<ID=scaffold_11,length=1217860>
+##contig=<ID=scaffold_12,length=971784>
+##contig=<ID=scaffold_13,length=930622>
+##contig=<ID=scaffold_14,length=869351>
+##contig=<ID=scaffold_15,length=864527>
+##contig=<ID=scaffold_16,length=775645>
+##contig=<ID=scaffold_18,length=714539>
+##contig=<ID=scaffold_19,length=711026>
+##contig=<ID=scaffold_22,length=558783>
+##contig=<ID=scaffold_23,length=550764>
+##contig=<ID=scaffold_24,length=518781>
+##contig=<ID=scaffold_25,length=494952>
+##contig=<ID=scaffold_28,length=462726>
+##contig=<ID=scaffold_29,length=446772>
+##contig=<ID=scaffold_30,length=436875>
+##contig=<ID=scaffold_36,length=337177>
+##contig=<ID=scaffold_38,length=319732>
+##contig=<ID=scaffold_39,length=318084>
+##contig=<ID=scaffold_41,length=300471>
+##contig=<ID=scaffold_43,length=287274>
+##contig=<ID=scaffold_47,length=263612>
+##contig=<ID=scaffold_48,length=259864>
+##contig=<ID=scaffold_50,length=253863>
+##contig=<ID=scaffold_52,length=249735>
+##contig=<ID=scaffold_54,length=241788>
+##contig=<ID=scaffold_65,length=211272>
+##contig=<ID=scaffold_67,length=206361>
+##contig=<ID=scaffold_68,length=206178>
+##contig=<ID=scaffold_70,length=197800>
+##contig=<ID=scaffold_74,length=189445>
+##contig=<ID=scaffold_81,length=179384>
+##contig=<ID=scaffold_83,length=178711>
+##contig=<ID=scaffold_89,length=168215>
+##contig=<ID=scaffold_94,length=158854>
+##contig=<ID=scaffold_98,length=149361>
+##contig=<ID=scaffold_101,length=144418>
+##contig=<ID=scaffold_104,length=141149>
+##contig=<ID=scaffold_105,length=140354>
+##contig=<ID=scaffold_108,length=137650>
+##contig=<ID=scaffold_109,length=137343>
+##contig=<ID=scaffold_110,length=135036>
+##contig=<ID=scaffold_113,length=132186>
+##contig=<ID=scaffold_120,length=129038>
+##contig=<ID=scaffold_122,length=126793>
+##contig=<ID=scaffold_123,length=126229>
+##contig=<ID=scaffold_128,length=124145>
+##contig=<ID=scaffold_132,length=120523>
+##contig=<ID=scaffold_133,length=118279>
+##contig=<ID=scaffold_135,length=117926>
+##contig=<ID=scaffold_136,length=117756>
+##contig=<ID=scaffold_145,length=115820>
+##contig=<ID=scaffold_148,length=114606>
+##contig=<ID=scaffold_149,length=114330>
+##contig=<ID=scaffold_150,length=113767>
+##contig=<ID=scaffold_152,length=113228>
+##contig=<ID=scaffold_154,length=112679>
+##contig=<ID=scaffold_160,length=110057>
+##contig=<ID=scaffold_161,length=109502>
+##contig=<ID=scaffold_164,length=108271>
+##contig=<ID=scaffold_167,length=107848>
+##contig=<ID=scaffold_171,length=107116>
+##contig=<ID=scaffold_172,length=107107>
+##contig=<ID=scaffold_175,length=105627>
+##contig=<ID=scaffold_176,length=105342>
+##contig=<ID=scaffold_177,length=104992>
+##contig=<ID=scaffold_183,length=103925>
+##contig=<ID=scaffold_188,length=102798>
+##contig=<ID=scaffold_189,length=102671>
+##contig=<ID=scaffold_191,length=102320>
+##contig=<ID=scaffold_196,length=101631>
+##contig=<ID=scaffold_198,length=101225>
+##contig=<ID=scaffold_199,length=100576>
+##contig=<ID=scaffold_200,length=100342>
+##contig=<ID=scaffold_207,length=98202>
+##contig=<ID=scaffold_213,length=97207>
+##contig=<ID=scaffold_225,length=95010>
+##contig=<ID=scaffold_232,length=92858>
+##contig=<ID=scaffold_237,length=92046>
+##contig=<ID=scaffold_246,length=89846>
+##contig=<ID=scaffold_247,length=89676>
+##contig=<ID=scaffold_248,length=89520>
+##contig=<ID=scaffold_251,length=89260>
+##contig=<ID=scaffold_252,length=89220>
+##contig=<ID=scaffold_253,length=89218>
+##contig=<ID=scaffold_255,length=89059>
+##contig=<ID=scaffold_256,length=88755>
+##contig=<ID=scaffold_257,length=88684>
+##contig=<ID=scaffold_259,length=87719>
+##contig=<ID=scaffold_261,length=87148>
+##contig=<ID=scaffold_262,length=87131>
+##contig=<ID=scaffold_264,length=86753>
+##contig=<ID=scaffold_272,length=86132>
+##contig=<ID=scaffold_273,length=86039>
+##contig=<ID=scaffold_276,length=85929>
+##contig=<ID=scaffold_277,length=85853>
+##contig=<ID=scaffold_296,length=83839>
+##contig=<ID=scaffold_297,length=83819>
+##contig=<ID=scaffold_301,length=83769>
+##contig=<ID=scaffold_324,length=81562>
+##contig=<ID=scaffold_337,length=80457>
+##contig=<ID=scaffold_345,length=79844>
+##contig=<ID=scaffold_352,length=79380>
+##contig=<ID=scaffold_360,length=78915>
+##contig=<ID=scaffold_368,length=78373>
+##contig=<ID=scaffold_372,length=78088>
+##contig=<ID=scaffold_382,length=77279>
+##contig=<ID=scaffold_385,length=76814>
+##contig=<ID=scaffold_387,length=76680>
+##contig=<ID=scaffold_388,length=76610>
+##contig=<ID=scaffold_395,length=76216>
+##contig=<ID=scaffold_400,length=75831>
+##contig=<ID=scaffold_401,length=75595>
+##contig=<ID=scaffold_402,length=75519>
+##contig=<ID=scaffold_406,length=75356>
+##contig=<ID=scaffold_415,length=74638>
+##contig=<ID=scaffold_426,length=73659>
+##contig=<ID=scaffold_428,length=73640>
+##contig=<ID=scaffold_430,length=73557>
+##contig=<ID=scaffold_433,length=73332>
+##contig=<ID=scaffold_435,length=73232>
+##contig=<ID=scaffold_440,length=72856>
+##contig=<ID=scaffold_442,length=72618>
+##contig=<ID=scaffold_443,length=72595>
+##contig=<ID=scaffold_444,length=72593>
+##contig=<ID=scaffold_448,length=72471>
+##contig=<ID=scaffold_449,length=72443>
+##contig=<ID=scaffold_454,length=72253>
+##contig=<ID=scaffold_459,length=71779>
+##contig=<ID=scaffold_464,length=71580>
+##contig=<ID=scaffold_465,length=71539>
+##contig=<ID=scaffold_469,length=71132>
+##contig=<ID=scaffold_480,length=70434>
+##contig=<ID=scaffold_481,length=70396>
+##contig=<ID=scaffold_484,length=70325>
+##contig=<ID=scaffold_487,length=70187>
+##contig=<ID=scaffold_490,length=70126>
+##contig=<ID=scaffold_502,length=69565>
+##contig=<ID=scaffold_512,length=69173>
+##contig=<ID=scaffold_522,length=68762>
+##contig=<ID=scaffold_524,length=68721>
+##contig=<ID=scaffold_525,length=68676>
+##contig=<ID=scaffold_528,length=68609>
+##contig=<ID=scaffold_530,length=68478>
+##contig=<ID=scaffold_532,length=68425>
+##contig=<ID=scaffold_536,length=68280>
+##contig=<ID=scaffold_537,length=68268>
+##contig=<ID=scaffold_539,length=68198>
+##contig=<ID=scaffold_551,length=67664>
+##contig=<ID=scaffold_552,length=67662>
+##contig=<ID=scaffold_555,length=67365>
+##contig=<ID=scaffold_557,length=67353>
+##contig=<ID=scaffold_562,length=67145>
+##contig=<ID=scaffold_576,length=65967>
+##contig=<ID=scaffold_587,length=65023>
+##contig=<ID=scaffold_590,length=64819>
+##contig=<ID=scaffold_597,length=64637>
+##contig=<ID=scaffold_598,length=64510>
+##contig=<ID=scaffold_607,length=64102>
+##contig=<ID=scaffold_617,length=63738>
+##contig=<ID=scaffold_629,length=63084>
+##contig=<ID=scaffold_638,length=62232>
+##contig=<ID=scaffold_640,length=62055>
+##contig=<ID=scaffold_643,length=61978>
+##contig=<ID=scaffold_644,length=61947>
+##contig=<ID=scaffold_654,length=61680>
+##contig=<ID=scaffold_660,length=61446>
+##contig=<ID=scaffold_664,length=61265>
+##contig=<ID=scaffold_665,length=61262>
+##contig=<ID=scaffold_667,length=61245>
+##contig=<ID=scaffold_679,length=60524>
+##contig=<ID=scaffold_692,length=59996>
+##contig=<ID=scaffold_696,length=59878>
+##contig=<ID=scaffold_702,length=59734>
+##contig=<ID=scaffold_703,length=59729>
+##contig=<ID=scaffold_705,length=59638>
+##contig=<ID=scaffold_716,length=59115>
+##contig=<ID=scaffold_720,length=58876>
+##contig=<ID=scaffold_723,length=58781>
+##contig=<ID=scaffold_738,length=58338>
+##contig=<ID=scaffold_748,length=57914>
+##contig=<ID=scaffold_767,length=57147>
+##contig=<ID=scaffold_772,length=57005>
+##contig=<ID=scaffold_782,length=56573>
+##contig=<ID=scaffold_790,length=56090>
+##contig=<ID=scaffold_798,length=55713>
+##contig=<ID=scaffold_799,length=55712>
+##contig=<ID=scaffold_805,length=55425>
+##contig=<ID=scaffold_807,length=55183>
+##contig=<ID=scaffold_808,length=55091>
+##contig=<ID=scaffold_833,length=53860>
+##contig=<ID=scaffold_837,length=53775>
+##contig=<ID=scaffold_838,length=53757>
+##contig=<ID=scaffold_848,length=53616>
+##contig=<ID=scaffold_850,length=53477>
+##contig=<ID=scaffold_851,length=53441>
+##contig=<ID=scaffold_852,length=53432>
+##contig=<ID=scaffold_857,length=53295>
+##contig=<ID=scaffold_858,length=53261>
+##contig=<ID=scaffold_865,length=52971>
+##contig=<ID=scaffold_868,length=52916>
+##contig=<ID=scaffold_869,length=52762>
+##contig=<ID=scaffold_873,length=52492>
+##contig=<ID=scaffold_877,length=52326>
+##contig=<ID=scaffold_878,length=52292>
+##contig=<ID=scaffold_883,length=52028>
+##contig=<ID=scaffold_891,length=51777>
+##contig=<ID=scaffold_901,length=51268>
+##contig=<ID=scaffold_918,length=50651>
+##contig=<ID=scaffold_921,length=50447>
+##contig=<ID=scaffold_925,length=50382>
+##contig=<ID=scaffold_930,length=49983>
+##contig=<ID=scaffold_935,length=49692>
+##contig=<ID=scaffold_941,length=49420>
+##contig=<ID=scaffold_942,length=49418>
+##contig=<ID=scaffold_956,length=48888>
+##contig=<ID=scaffold_958,length=48799>
+##contig=<ID=scaffold_965,length=48526>
+##contig=<ID=scaffold_970,length=48436>
+##contig=<ID=scaffold_977,length=48137>
+##contig=<ID=scaffold_989,length=47573>
+##contig=<ID=scaffold_999,length=47267>
+##contig=<ID=scaffold_1003,length=47173>
+##contig=<ID=scaffold_1015,length=46491>
+##contig=<ID=scaffold_1040,length=45521>
+##contig=<ID=scaffold_1044,length=45262>
+##contig=<ID=scaffold_1045,length=45191>
+##contig=<ID=scaffold_1046,length=45159>
+##contig=<ID=scaffold_1065,length=44687>
+##contig=<ID=scaffold_1072,length=44438>
+##contig=<ID=scaffold_1073,length=44419>
+##contig=<ID=scaffold_1074,length=44405>
+##contig=<ID=scaffold_1075,length=44312>
+##contig=<ID=scaffold_1094,length=43538>
+##contig=<ID=scaffold_1100,length=43336>
+##contig=<ID=scaffold_1103,length=43231>
+##contig=<ID=scaffold_1107,length=43058>
+##contig=<ID=scaffold_1110,length=42954>
+##contig=<ID=scaffold_1114,length=42798>
+##contig=<ID=scaffold_1116,length=42757>
+##contig=<ID=scaffold_1141,length=41688>
+##contig=<ID=scaffold_1148,length=41281>
+##contig=<ID=scaffold_1150,length=41234>
+##contig=<ID=scaffold_1151,length=41220>
+##contig=<ID=scaffold_1171,length=40718>
+##contig=<ID=scaffold_1194,length=40115>
+##contig=<ID=scaffold_1196,length=40037>
+##contig=<ID=scaffold_1198,length=40017>
+##contig=<ID=scaffold_1227,length=38776>
+##contig=<ID=scaffold_1234,length=38587>
+##contig=<ID=scaffold_1293,length=36485>
+##contig=<ID=scaffold_1298,length=36342>
+##contig=<ID=scaffold_1307,length=36080>
+##contig=<ID=scaffold_1308,length=36069>
+##contig=<ID=scaffold_1314,length=35792>
+##contig=<ID=scaffold_1315,length=35785>
+##contig=<ID=scaffold_1316,length=35774>
+##contig=<ID=scaffold_1318,length=35718>
+##contig=<ID=scaffold_1326,length=35418>
+##contig=<ID=scaffold_1339,length=34920>
+##contig=<ID=scaffold_1362,length=34313>
+##contig=<ID=scaffold_1368,length=34119>
+##contig=<ID=scaffold_1372,length=34090>
+##contig=<ID=scaffold_1383,length=33774>
+##contig=<ID=scaffold_1394,length=33472>
+##contig=<ID=scaffold_1395,length=33468>
+##contig=<ID=scaffold_1397,length=33368>
+##contig=<ID=scaffold_1407,length=33121>
+##contig=<ID=scaffold_1417,length=32784>
+##contig=<ID=scaffold_1418,length=32736>
+##contig=<ID=scaffold_1439,length=31870>
+##contig=<ID=scaffold_1442,length=31832>
+##contig=<ID=scaffold_1469,length=30757>
+##contig=<ID=scaffold_1488,length=29841>
+##contig=<ID=scaffold_1497,length=29387>
+##contig=<ID=scaffold_1557,length=27604>
+##contig=<ID=scaffold_1564,length=27330>
+##contig=<ID=scaffold_1591,length=26518>
+##contig=<ID=scaffold_1626,length=25147>
+##contig=<ID=scaffold_1666,length=23451>
+##contig=<ID=scaffold_1680,length=22782>
+##contig=<ID=scaffold_1696,length=21844>
+##contig=<ID=scaffold_1702,length=21552>
+##contig=<ID=scaffold_1710,length=20713>
+##contig=<ID=scaffold_1738,length=19574>
+##contig=<ID=scaffold_1760,length=18425>
+##contig=<ID=scaffold_1848,length=12616>
+##contig=<ID=scaffold_1869,length=11816>
+##contig=<ID=scaffold_1897,length=10969>
+##contig=<ID=scaffold_1898,length=10950>
+##contig=<ID=scaffold_1945,length=9748>
+##contig=<ID=scaffold_1948,length=9674>
+##contig=<ID=scaffold_1958,length=9155>
+##contig=<ID=scaffold_1969,length=8861>
+##contig=<ID=scaffold_1978,length=8706>
+##contig=<ID=scaffold_1989,length=8453>
+##contig=<ID=scaffold_2041,length=7384>
+##contig=<ID=scaffold_2055,length=7056>
+##contig=<ID=scaffold_2089,length=6648>
+##contig=<ID=scaffold_2169,length=5618>
+##contig=<ID=scaffold_2176,length=5579>
+##contig=<ID=scaffold_2196,length=5294>
+##contig=<ID=scaffold_2213,length=5180>
+##contig=<ID=scaffold_2229,length=5119>
+##INFO=<ID=AD,Number=R,Type=Integer,Description="Total Depth for Each Allele">
+##INFO=<ID=AF,Number=A,Type=Float,Description="Allele Frequency">
+##INFO=<ID=DP,Number=1,Type=Integer,Description="Total Depth">
+##INFO=<ID=NS,Number=1,Type=Integer,Description="Number of Samples With Data">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allele Depth">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read Depth">
+##FORMAT=<ID=HQ,Number=2,Type=Integer,Description="Haplotype Quality">
+##FORMAT=<ID=GL,Number=G,Type=Float,Description="Genotype Likelihood">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype Quality">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##INFO=<ID=loc_strand,Number=1,Type=Character,Description="Genomic strand the corresponding Stacks locus aligns on">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	NA0106
+Chr01	5451606	126:9:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:260:115,145:40:-460.84,0.00,-349.31
+Chr01	5596178	130:95:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:401:200,199:40:-393.79,0.00,-396.37
+Chr01	6117165	139:13:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:182:71,111:40:-340.75,0.00,-198.23
+Chr01	6117129	139:49:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:182:71,110:40:-222.76,0.00,-124.55
+Chr01	6757156	155:11:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:342:173,168:40:-366.88,0.00,-380.85
+Chr01	7001508	159:11:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:16,9:40:-16.91,0.00,-35.90
+Chr01	7001541	159:44:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:16,9:40:-16.91,0.00,-35.90
+Chr01	11563953	257:55:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:15:6,9:40:-18.04,-0.00,-10.54
+Chr01	11564034	258:17:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:21:11,10:40:-20.19,0.00,-22.84
+Chr01	11564121	258:104:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:21:11,10:40:-20.19,0.00,-22.84
+Chr01	19160335	326:112:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:38:15,23:40:-55.08,0.00,-31.96
+Chr01	20613273	349:19:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:293:163,130:40:-401.87,0.00,-526.25
+Chr01	20828884	353:87:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:401:175,225:40:-523.85,0.00,-380.74
+Chr01	21135213	356:76:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:572:384,188:40:-590.90,0.00,-1386.47
+Chr01	24205998	404:71:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:299:141,155:40:-265.06,0.00,-233.13
+Chr01	24205958	404:111:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:298:155,141:40:-256.87,0.00,-291.17
+Chr01	24205942	404:127:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:296:140,155:40:-334.67,0.00,-293.71
+Chr01	24206116	405:38:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:288:147,140:40:-294.46,0.00,-313.49
+Chr01	24206151	405:73:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:288:141,147:40:-466.39,0.00,-443.82
+Chr01	24206167	405:89:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:288:137,147:40:-230.04,0.00,-208.64
+Chr01	25083741	418:39:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:311:159,151:40:-322.49,0.00,-344.50
+Chr01	26589957	452:111:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:392:190,202:40:-668.95,0.00,-622.21
+Chr01	26934848	460:49:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:359:172,187:40:-613.33,0.00,-555.47
+Chr01	26935012	461:106:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:364:178,185:40:-412.76,0.00,-393.02
+Chr01	27206168	469:18:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:26:16,10:40:-19.50,0.00,-35.89
+Chr01	27206202	469:52:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:26:16,10:40:-19.50,0.00,-35.89
+Chr01	28606069	499:42:-	G	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:721:309,410:40:-946.60,0.00,-660.21
+Chr01	28606025	499:86:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:721:307,412:40:-952.26,0.00,-654.54
+Chr01	28606020	499:91:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:721:307,410:40:-827.76,0.00,-565.82
+Chr01	28686561	501:80:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:478:164,313:40:-776.36,0.00,-338.53
+Chr01	29475843	513:105:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:407:228,176:40:-304.21,0.00,-429.81
+Chr01	29475858	513:120:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:401:175,224:40:-458.23,0.00,-331.83
+Chr01	30327998	530:45:-	C	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:289:149,140:40:-439.96,0.00,-473.83
+Chr01	30328139	531:87:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:393:193,197:40:-356.18,0.00,-346.57
+Chr01	37504542	695:10:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:314:152,162:40:-521.05,0.00,-483.06
+Chr01	37504572	695:40:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:314:162,152:40:-483.06,0.00,-521.05
+Chr01	39885820	738:4:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:74:39,35:40:-88.96,0.00,-101.66
+Chr01	39885782	738:42:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:74:38,35:40:-52.73,0.00,-59.10
+Chr01	39885773	738:51:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:74:39,35:40:-88.96,0.00,-101.66
+Chr01	40525264	764:58:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:354:156,196:40:-389.48,0.00,-288.48
+Chr01	40525372	765:41:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:351:165,186:40:-610.06,0.00,-529.26
+Chr01	41422153	790:37:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:319:163,153:40:-258.83,0.00,-281.92
+Chr01	41498236	795:4:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:294:163,130:40:-266.61,0.00,-356.60
+Chr01	41788655	803:82:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:353:180,171:40:-326.48,0.00,-349.20
+Chr01	41788609	803:128:-	G	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:340:177,160:40:-273.14,0.00,-312.86
+Chr02	1459435	858:8:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:291:152,138:40:-288.74,0.00,-326.85
+Chr02	1459398	858:45:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:291:138,152:40:-326.85,0.00,-288.74
+Chr02	1459314	858:129:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:278:151,125:40:-219.87,0.00,-282.78
+Chr02	1459563	859:111:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:199:111,87:40:-163.15,0.00,-224.52
+Chr02	4321706	911:73:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:19:9,10:40:-20.38,0.00,-17.78
+Chr02	4321744	911:111:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:19:9,10:40:-20.38,0.00,-17.78
+Chr02	17429958	1038:51:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:7,5:40:-8.50,-0.00,-13.32
+Chr02	17429955	1038:54:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:7,5:40:-8.50,-0.00,-13.32
+Chr02	21370460	1061:38:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:32:23,9:40:-15.67,0.00,-55.11
+Chr02	22204042	1081:47:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:24:8,16:40:-35.90,-0.00,-14.34
+Chr02	22204115	1081:120:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:24:8,16:40:-35.90,-0.00,-14.34
+Chr02	28393988	1112:7:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:24:10,14:40:-30.58,0.00,-19.80
+Chr02	28393895	1112:100:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:24:10,14:40:-30.58,0.00,-19.80
+Chr02	28393886	1112:109:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:24:14,10:40:-19.80,0.00,-30.58
+Chr02	28726967	1115:40:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:5,7:40:-13.32,-0.00,-8.50
+Chr02	28726953	1115:54:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:5,7:40:-13.32,-0.00,-8.50
+Chr02	28726927	1115:80:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:5,7:40:-13.32,-0.00,-8.50
+Chr02	28726926	1115:81:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:7,5:40:-8.50,-0.00,-13.32
+Chr02	28726919	1115:88:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:7,5:40:-8.50,-0.00,-13.32
+Chr02	28726896	1115:111:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:12:7,5:40:-8.50,-0.00,-13.32
+Chr02	28727023	1116:7:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:11,14:40:-30.54,0.00,-22.40
+Chr02	28727027	1116:11:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:14,11:40:-22.40,0.00,-30.54
+Chr02	28727065	1116:49:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:14,11:40:-22.40,0.00,-30.54
+Chr02	28727099	1116:83:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:11,14:40:-30.54,0.00,-22.40
+Chr02	28727104	1116:88:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:11,14:40:-30.54,0.00,-22.40
+Chr02	28727116	1116:100:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:14,11:40:-22.40,0.00,-30.54
+Chr02	28727119	1116:103:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:14,11:40:-22.40,0.00,-30.54
+Chr02	28727123	1116:107:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:11,14:40:-30.54,0.00,-22.40
+Chr02	35250974	1177:12:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:360:180,180:40:-586.26,0.00,-586.26
+Chr02	35564788	1185:88:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:265:102,160:40:-278.12,0.00,-148.96
+Chr02	38940373	1263:23:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:11:6,5:40:-8.66,-0.00,-11.03
+Chr02	39678637	1281:69:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:512:193,316:40:-642.45,0.00,-333.01
+Chr03	2921984	1353:14:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:243:155,88:40:-251.42,0.00,-498.52
+Chr03	3084926	1360:72:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:404:201,202:40:-457.82,0.00,-454.96
+Chr03	3635715	1376:72:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:105:50,55:40:-151.41,0.00,-134.78
+Chr03	3635702	1376:85:-	C	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:105:55,50:40:-134.78,0.00,-151.41
+Chr03	3635868	1377:72:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:103:48,55:40:-151.55,0.00,-128.33
+Chr03	3635891	1377:95:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:103:48,55:40:-151.55,0.00,-128.33
+Chr03	3635915	1377:119:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:102:48,54:40:-148.31,0.00,-128.43
+Chr03	7129452	1416:15:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:352:173,178:40:-394.03,0.00,-380.01
+Chr03	20160752	1524:78:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:34:12,22:40:-52.32,0.00,-23.89
+Chr03	21807701	1548:59:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:609:192,414:40:-891.15,0.00,-315.80
+Chr03	21996577	1558:109:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:15:9,6:40:-10.54,-0.00,-18.04
+Chr03	23169187	1579:68:-	G	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:272:123,149:40:-475.01,0.00,-377.85
+Chr03	23986499	1599:23:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:373:183,190:40:-623.84,0.00,-596.73
+Chr03	25598513	1647:12:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:23:14,9:40:-17.22,0.00,-30.61
+Chr03	25598466	1647:59:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:23:9,14:40:-30.61,0.00,-17.22
+Chr03	27085873	1693:51:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:353:179,174:40:-563.73,0.00,-582.98
+Chr03	27085800	1693:124:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:351:179,172:40:-556.21,0.00,-583.14
+Chr03	27085945	1694:12:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:367:193,174:40:-562.43,0.00,-635.90
+Chr03	29100718	1741:38:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:129:56,73:40:-210.50,0.00,-152.45
+Chr03	29885203	1759:24:+	G	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:372:190,182:40:-592.94,0.00,-623.92
+Chr03	30199152	1772:61:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:384:192,191:40:-428.11,0.00,-430.95
+Chr03	30269626	1776:74:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:331:153,177:40:-392.79,0.00,-326.10
+Chr03	30269585	1776:115:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:328:152,172:40:-281.36,0.00,-237.42
+Chr03	31187174	1801:90:+	G	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:307:178,129:40:-396.47,0.00,-582.15
+Chr03	31192602	1803:9:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:360:157,203:40:-674.95,0.00,-497.46
+Chr03	31192499	1803:112:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:360:155,203:40:-406.84,0.00,-285.27
+Chr03	31192696	1804:76:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:405:179,225:40:-523.62,0.00,-391.76
+Chr03	31192729	1804:109:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:405:179,224:40:-458.01,0.00,-341.73
+Chr03	37771911	1956:120:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:68:26,36:40:-29.26,0.00,-16.32
+Chr04	2968589	2056:5:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:285:151,134:40:-417.77,0.00,-481.64
+Chr04	2968566	2056:28:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:285:151,133:40:-275.72,0.00,-324.56
+Chr04	2968469	2056:125:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:284:133,148:40:-250.26,0.00,-216.40
+Chr04	2968674	2057:71:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:324:154,168:40:-321.34,0.00,-286.53
+Chr04	3302655	2064:77:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:103:55,47:40:-76.28,0.00,-94.44
+Chr04	3303254	2065:102:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:124:42,81:40:-153.59,0.00,-61.92
+Chr04	3746126	2079:66:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:320:144,174:40:-336.49,0.00,-262.06
+Chr04	5429933	2099:69:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:379:160,217:40:-441.44,0.00,-295.80
+Chr04	5429898	2099:104:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:379:217,160:40:-295.80,0.00,-441.44
+Chr04	5430084	2100:73:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:423:199,221:40:-411.85,0.00,-358.34
+Chr04	7148135	2141:104:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:142:86,56:40:-150.82,0.00,-254.50
+Chr04	17945232	2237:32:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:30:10,20:40:-46.76,0.00,-18.86
+Chr04	17945219	2237:45:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:30:20,10:40:-18.86,0.00,-46.76
+Chr04	22723430	2261:36:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:16:6,10:40:-20.49,-0.00,-10.37
+Chr04	26012810	2309:23:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:13:7,6:40:-10.84,-0.00,-13.29
+Chr04	26012752	2309:81:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:13:6,7:40:-13.29,-0.00,-10.84
+Chr04	29630342	2397:67:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:25:17,8:40:-14.16,-0.00,-38.58
+Chr04	29630521	2398:103:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:32:20,12:40:-24.20,0.00,-46.74
+Chr04	30407240	2413:39:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:42:16,26:40:-63.64,0.00,-34.31
+Chr04	32607365	2448:124:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:277:159,116:40:-198.19,0.00,-302.16
+Chr04	32607539	2449:41:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:257:114,143:40:-453.59,0.00,-345.93
+Chr04	33455896	2465:35:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:334:176,158:40:-504.05,0.00,-572.92
+Chr04	33510039	2468:100:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:406:212,191:40:-340.57,0.00,-391.27
+Chr04	33510247	2469:99:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:416:236,177:40:-305.60,0.00,-448.68
+Chr04	34417039	2490:128:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:279:162,117:40:-354.58,0.00,-523.24
+Chr05	3546458	2575:95:+	G	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:347:177,170:40:-548.87,0.00,-575.77
+Chr05	4957511	2610:47:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:288:153,134:40:-278.14,0.00,-329.78
+Chr05	5806366	2630:29:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:375:169,206:40:-685.67,0.00,-542.25
+Chr05	5806414	2631:10:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:400:227,173:40:-555.05,0.00,-765.87
+Chr05	7009437	2653:118:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:78:31,45:40:-61.25,0.00,-35.22
+Chr05	11302969	2728:18:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:267:114,153:40:-490.22,0.00,-344.79
+Chr05	11303021	2729:25:+	G	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:338:168,170:40:-549.65,0.00,-541.99
+Chr05	11303101	2729:105:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:336:165,170:40:-372.97,0.00,-359.04
+Chr05	14071668	2765:17:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:10:5,5:40:-8.81,-0.00,-8.81
+Chr05	14071605	2765:80:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:10:5,5:40:-8.81,-0.00,-8.81
+Chr05	19201546	2851:29:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:15:9,6:40:-10.54,-0.00,-18.04
+Chr05	19593866	2856:11:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:106:59,47:40:-124.67,0.00,-164.63
+Chr05	19593891	2856:36:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:106:47,58:40:-101.06,0.00,-75.96
+Chr05	19593897	2856:42:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:106:59,47:40:-124.67,0.00,-164.63
+Chr05	19593916	2856:61:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:106:47,58:40:-101.06,0.00,-75.96
+Chr05	19593917	2856:62:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:106:59,47:40:-124.67,0.00,-164.63
+Chr05	19593953	2856:98:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:106:47,59:40:-164.63,0.00,-124.67
+Chr05	21189684	2877:62:-	G	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:341:172,169:40:-545.56,0.00,-557.07
+Chr05	25045713	2960:110:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:350:186,162:40:-304.05,0.00,-364.53
+Chr05	26610086	3009:57:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:296:148,147:40:-312.85,0.00,-315.58
+Chr05	26610081	3009:62:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:296:150,146:40:-461.96,0.00,-477.05
+Chr05	26610069	3009:74:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:296:146,149:40:-318.30,0.00,-310.11
+Chr05	26610045	3009:98:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:296:149,146:40:-310.11,0.00,-318.30
+Chr05	26610154	3010:2:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:311:151,160:40:-513.69,0.00,-479.54
+Chr05	26610194	3010:42:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:311:159,150:40:-277.81,0.00,-300.03
+Chr05	26610242	3010:90:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:311:160,150:40:-319.73,0.00,-347.25
+Chr05	26610243	3010:91:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:311:159,151:40:-322.49,0.00,-344.50
+Chr05	28098854	3039:92:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:285:156,129:40:-398.97,0.00,-500.41
+Chr05	28099009	3040:54:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:217:105,112:40:-342.38,0.00,-316.90
+Chr05	28099010	3040:55:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:217:105,112:40:-342.38,0.00,-316.90
+Chr05	29552108	3083:112:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:350:193,155:40:-286.39,0.00,-382.16
+Chr05	30256828	3105:2:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:336:178,157:40:-336.74,0.00,-395.23
+Chr05	31013504	3124:81:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:367:205,162:40:-516.00,0.00,-682.27
+Chr06	430005	3166:66:-	C	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:337:164,172:40:-378.45,0.00,-356.16
+Chr06	430109	3167:29:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:318:189,127:40:-220.09,0.00,-373.75
+Chr06	1208211	3197:107:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:404:183,214:40:-319.88,0.00,-256.46
+Chr06	1232004	3199:31:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:295:138,157:40:-503.52,0.00,-431.84
+Chr06	1512937	3212:41:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:356:158,197:40:-447.06,0.00,-337.46
+Chr06	1817896	3221:27:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:300:161,139:40:-435.12,0.00,-518.27
+Chr06	1817834	3221:89:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:300:160,139:40:-290.58,0.00,-348.04
+Chr06	3558954	3259:67:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:351:181,169:40:-368.87,0.00,-402.52
+Chr06	3559100	3260:70:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:397:210,187:40:-610.03,0.00,-699.75
+Chr06	3988688	3270:53:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:379:198,180:40:-397.29,0.00,-448.37
+Chr06	4024740	3271:23:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:372:182,190:40:-623.92,0.00,-592.94
+Chr06	4024708	3271:55:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:372:190,182:40:-592.94,0.00,-623.92
+Chr06	4024699	3271:64:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:372:182,190:40:-623.92,0.00,-592.94
+Chr06	6773078	3335:70:+	A	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:31:19,12:40:-24.35,0.00,-43.98
+Chr06	6773134	3335:126:+	G	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:31:18,13:40:-27.18,0.00,-41.20
+Chr06	10276799	3390:95:-	T	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:338:178,160:40:-511.32,0.00,-580.28
+Chr06	10276976	3391:73:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:320:176,143:40:-299.51,0.00,-390.72
+Chr06	10276980	3391:77:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:320:176,144:40:-452.01,0.00,-573.85
+Chr06	10444187	3393:118:-	T	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:299:126,171:40:-330.27,0.00,-219.96
+Chr06	14553296	3431:113:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:355:147,204:40:-350.62,0.00,-223.39
+Chr06	14553478	3432:60:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:334:151,183:40:-599.68,0.00,-477.25
+Chr06	20823384	3504:8:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:127:65,61:40:-106.43,0.00,-115.88
+Chr06	20823413	3505:12:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:175:84,91:40:-270.13,0.00,-245.31
+Chr06	20823455	3505:54:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:175:91,84:40:-245.31,0.00,-270.13
+Chr06	21787217	3530:30:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:269:118,149:40:-278.49,0.00,-203.93
+Chr06	21787195	3530:52:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:269:120,147:40:-273.69,0.00,-208.75
+Chr06	21787321	3531:65:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:368:172,196:40:-647.43,0.00,-554.59
+Chr06	22223149	3540:34:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:49:34,15:40:-30.20,0.00,-87.17
+Chr06	22223234	3540:119:+	C	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:48:34,14:40:-27.37,0.00,-87.15
+Chr06	24276936	3586:64:-	C	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:527:358,169:40:-521.31,0.00,-1281.76
+Chr06	24276921	3586:79:-	C	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:527:170,357:40:-1277.73,0.00,-525.34
+Chr06	28118273	3676:43:-	T	C	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:267:102,164:40:-360.53,0.00,-194.05
+Chr06	28118417	3677:92:+	A	G	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:328:162,163:40:-281.21,0.00,-278.89
+Chr06	28181304	3681:112:-	G	A	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:202:102,100:40:-300.14,0.00,-307.35
+Chr06	28181518	3682:93:+	A	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:247:113,129:40:-183.03,0.00,-151.43
+Chr06	28291746	3687:110:+	C	T	.	PASS	NS=1;AF=0.500	GT:DP:AD:GQ:GL	0/1:379:222,156:40:-329.13,0.00,-516.41

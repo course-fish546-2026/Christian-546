@@ -2,12 +2,16 @@
 title: "RNA Seq and Differential Expression"
 editor: visual
 ---
+
 This step installs the needed packages for the tanner crab analysis
+
 ```{r}
 install.packages("BiocManager")
 BiocManager::install("DESeq2")
 ```
+
 Now to load the counts using a web address
+
 ```{r}
 library(DESeq2)
 
@@ -20,7 +24,9 @@ counts <- round(counts)
 dim(counts)   # 78,649 transcripts x 4 samples
 head(counts)
 ```
+
 Now to describe the samples. In this instance each row of metadata describes one column of the count matrix, in the same order. Tidydata! Code just makes a dataframe and prescribes the proper values to the data frame.
+
 ```{r}
 coldata <- data.frame(
   row.names   = colnames(counts),
@@ -29,7 +35,9 @@ coldata <- data.frame(
 )
 coldata
 ```
+
 Because the columns lined up now we can continue with the analysis. Now building the DESeq2 object. This means a specialized data container that bundles together your raw count matrix, your sample metadata, and the mathematical formula for your experiment into a single package.
+
 ```{r}
 dds <- DESeqDataSetFromMatrix(countData = counts,
                               colData   = coldata,
@@ -41,8 +49,9 @@ dds$infection <- relevel(dds$infection, ref = "uninfected")
 dds <- dds[rowSums(counts(dds)) >= 10, ]
 nrow(dds)
 ```
-As shown above we removed all rows with less than 10 reads which lowers the size of the sample considerably.
-Now we will check the sample structure. Do these sample groups by infection, temperature, or by neither?
+
+As shown above we removed all rows with less than 10 reads which lowers the size of the sample considerably. Now we will check the sample structure. Do these sample groups by infection, temperature, or by neither?
+
 ```{r}
 png(filename = "../../output/week_4_outputs/pca_plot.png", 
     width = 800, 
@@ -53,8 +62,9 @@ plotPCA(vsd, intgroup = c("infection", "temperature"))
 dev.off()
 
 ```
-Looks like neither are grouped together. Very large PCA axes as well. 
-Now lets test for differential expression, according to the PCA plot I think we will definitely a lot of samples as significant.
+
+Looks like neither are grouped together. Very large PCA axes as well. Now lets test for differential expression, according to the PCA plot I think we will definitely a lot of samples as significant.
+
 ```{r}
 dds <- DESeq(dds)
 res <- results(dds, alpha = 0.05)
@@ -62,7 +72,9 @@ res <- results(dds, alpha = 0.05)
 summary(res)
 sum(res$padj < 0.05, na.rm = TRUE)   # number of significant transcripts
 ```
+
 Now plotting this data
+
 ```{r}
 png(filename = "../../output/week_4_outputs/infected_vs_uninfected_plot.png", 
     width = 800, 
@@ -79,7 +91,9 @@ head(res_df)
 
 write.csv(res_df, "../../output/week_4_outputs/dge-results.csv", row.names = FALSE)
 ```
+
 Accounting for temperature
+
 ```{r}
 dds2 <- DESeqDataSetFromMatrix(countData = counts,
                                colData   = coldata,
@@ -92,9 +106,10 @@ resultsNames(dds2)
 res2 <- results(dds2, alpha = 0.05)   # the last term in the design is tested by default
 sum(res2$padj < 0.05, na.rm = TRUE)
 ```
+
 Now to test temperature instead of just infection status or both infection and temperature
+
 ```{r}
 res_temp <- results(dds2, contrast = c("temperature", "warm", "cold"))
 sum(res_temp$padj < 0.05, na.rm = TRUE)
 ```
-
