@@ -28,3 +28,24 @@ ls /home/shared
 /home/shared/FastQC-0.12.1/fastqc 
 ../data/raw/zr1394_1_s6_R1.fastq
 ```
+Now time for data QC. I want to checksum and QC the fastq file I've checked above. I also want to start mapping for my project
+
+```{bash}
+head ../data/raw/zr1394_1_s6_R1.fastq
+```
+```{bash}
+md5sum ../data/raw/zr1394_1_s6_R1.fastq
+```
+
+Running a MultiQC
+```{bash}
+Same as fastqc but using a different program 
+```
+
+Trimming
+```{bash}
+/home/shared/fastp \
+-i ../data/raw/zr1394_1_s6_R1.fastq \
+-o ../data/trimmed_zr1394_1_s6_R1.fastq
+```
+

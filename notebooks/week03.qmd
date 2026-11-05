@@ -1,0 +1,42 @@
+---
+title: "Week 04 — Mapping and Alignment"
+author: "Grant Christian"
+date: 8/23/26
+---
+
+<!--
+Before you push, check:
+  [ ] this .qmd AND its rendered .html are both committed
+  [ ] rendered from a clean session (Session > Restart R, then Render)
+  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
+  [ ] tables and figures are saved under output/weekNN/, not only printed here
+  [ ] nothing under data/raw/ is committed
+  [ ] software, platform, and container/environment are named
+  [ ] the commit link is posted as a comment on your Project Proposal issue
+Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
+-->
+
+## 1. This week's analysis
+This week I finally got access to my data. I am working on a slice of my workflow. Started with a FastQC of the FastQ file followed by a trimming sequence to remove the radseq sequence (6 base pairs). Then I utilized BWA and Samtools to compare my singular FastQ file with a reference genome file for Eelgrass. I ended up with a bam and a bai file which are available to see in Christian-546/output/project_slice_output. Code for these edits is available in Christian-546/code/project_analysis.qmd
+
+## 2. Reflection questions
+1) What is the difference between mapping reads to a reference and assembling reads without one?
+Mapping reads requires a reference genome and is a comparative process comparing a current read to an established database to look for differences/similarities. Assembling reads occurs when there is no reference genome and is a constructive process where you put together various overlapping sequences to construct a dna strand.!
+
+2) What intermediate summary would you inspect before trusting a mapping or quantification result?
+You would have to inspect that the number of input reads is consistent, and that the output of the file looks like the correct size and format. It would also be useful to do a head command to see the first several lines of the results.  
+
+3) What is the smallest meaningful workflow slice you can run for your project this week?
+
+## 3. Project progress
+Got access to my data and ran BWA and Samtools analysis to get a bam file and bai file. Code is in Christian-546/code/project_analysis.qmd 
+
+## 4. Where I'm stuck
+I'm a little confused on the theory behind BWA and Samtools and the reason that you would do certain functions in order (i.e view->sort->index).
+
+## 5. Next week
+1) Begin to use Stacks in my code to use the bam and bai files I got this week
+2) Learn about the process of sam tools and whether or not the order of operations is important to the analysis
+3) Hopefully have a workflow slice that is ready for analysis by the end of next week
+
+- 

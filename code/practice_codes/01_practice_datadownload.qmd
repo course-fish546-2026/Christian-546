@@ -5,7 +5,6 @@ editor: visual
 
 I need to get my data into Raven http://owl.fish.washington.edu/nightingales/C_gigas/filtered_BS_CgF_TTAGGC_L004_R1.fastq.gz
 
-
 ```{bash}
 cd ../data/raw
 curl -O http://owl.fish.washington.edu/nightingales/C_gigas/filtered_BS_CgF_TTAGGC_L004_R1.fastq.gz
@@ -22,13 +21,17 @@ Now I am looking at this dataset to peak at what it looks like
 ```{bash}
 head ../data/raw/filtered_BS_CgF_TTAGGC_L004_R1.fastq
 ```
-Running a fastqc on my data.
-First changed directory in terminal to /home/shared/FastQC-0.12.1. -h tells me info about the program
+
+Running a fastqc on my data. First changed directory in terminal to /home/shared/FastQC-0.12.1. -h tells me info about the program
+
 ```{bash}
 /home/shared/FastQC-0.12.1/fastqc -h 
 ```
+
 Now i'm running fastqc on my dataset
+
 ```{bash}
 /home/shared/FastQC-0.12.1/fastqc ../data/raw/filtered_BS_CgF_TTAGGC_L004_R1.fastq
 ```
+
 Finally just click on the html file to take you to the output. s

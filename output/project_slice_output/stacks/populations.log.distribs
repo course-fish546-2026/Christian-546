@@ -1,0 +1,170 @@
+# Note: Individual distributions can be extracted using the `stacks-dist-extract` utility.
+#       e.g. `stacks-dist-extract populations.log.distribs dist_name`
+
+BEGIN batch_progress
+Chr01: analyzed 826 loci; filtered 0 loci; 826 loci seen.
+    106592 genomic sites, of which 1194 were covered by multiple loci (1.1%).
+    Calculating F statistics...done.
+Chr02: analyzed 466 loci; filtered 0 loci; 466 loci seen.
+    60488 genomic sites, of which 418 were covered by multiple loci (0.7%).
+    Calculating F statistics...done.
+Chr03: analyzed 706 loci; filtered 0 loci; 706 loci seen.
+    91202 genomic sites, of which 1086 were covered by multiple loci (1.2%).
+    Calculating F statistics...done.
+Chr04: analyzed 497 loci; filtered 0 loci; 497 loci seen.
+    64318 genomic sites, of which 672 were covered by multiple loci (1.0%).
+    Calculating F statistics...done.
+Chr05: analyzed 666 loci; filtered 0 loci; 666 loci seen.
+    86423 genomic sites, of which 777 were covered by multiple loci (0.9%).
+    Calculating F statistics...done.
+Chr06: analyzed 553 loci; filtered 0 loci; 553 loci seen.
+    71623 genomic sites, of which 652 were covered by multiple loci (0.9%).
+    Calculating F statistics...done.
+scaffold_7: analyzed 13 loci; filtered 0 loci; 13 loci seen.
+    1698 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_11: analyzed 4 loci; filtered 0 loci; 4 loci seen.
+    524 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_13: analyzed 5 loci; filtered 0 loci; 5 loci seen.
+    655 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_14: analyzed 3 loci; filtered 0 loci; 3 loci seen.
+    393 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_15: analyzed 3 loci; filtered 0 loci; 3 loci seen.
+    393 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_16: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    125 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_18: analyzed 8 loci; filtered 0 loci; 8 loci seen.
+    1048 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_19: analyzed 2 loci; filtered 0 loci; 2 loci seen.
+    262 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_22: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_23: analyzed 2 loci; filtered 0 loci; 2 loci seen.
+    163 genomic sites, of which 99 were covered by multiple loci (60.7%).
+    Calculating F statistics...done.
+scaffold_24: analyzed 2 loci; filtered 0 loci; 2 loci seen.
+    262 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_25: analyzed 4 loci; filtered 0 loci; 4 loci seen.
+    524 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_29: analyzed 7 loci; filtered 0 loci; 7 loci seen.
+    917 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_30: analyzed 2 loci; filtered 0 loci; 2 loci seen.
+    262 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_39: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_50: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_68: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_70: analyzed 66 loci; filtered 0 loci; 66 loci seen.
+    7777 genomic sites, of which 783 were covered by multiple loci (10.1%).
+    Calculating F statistics...done.
+scaffold_74: analyzed 3 loci; filtered 0 loci; 3 loci seen.
+    394 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_105: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_154: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_175: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_191: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_1094: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_1107: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    120 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_1417: analyzed 2 loci; filtered 0 loci; 2 loci seen.
+    262 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+scaffold_2213: analyzed 1 loci; filtered 0 loci; 1 loci seen.
+    131 genomic sites, of which 0 were covered by multiple loci (0.0%).
+    Calculating F statistics...done.
+END batch_progress
+
+BEGIN samples_per_loc_prefilters
+# Distribution of valid samples matched to a catalog locus prior to filtering.
+n_samples	n_loci
+1	3852
+END samples_per_loc_prefilters
+
+BEGIN missing_samples_per_loc_prefilters
+# Distribution of missing samples for each catalog locus prior to filtering.
+Absent samples at locus	Count
+0	3852
+END missing_samples_per_loc_prefilters
+
+BEGIN snps_per_loc_prefilters
+# Distribution of the number of SNPs per catalog locus prior to filtering.
+n_snps	n_loci
+0	3722
+1	87
+2	29
+3	9
+4	2
+6	2
+8	1
+END snps_per_loc_prefilters
+
+BEGIN samples_per_loc_postfilters
+# Distribution of valid samples matched to a catalog locus after filtering.
+n_samples	n_loci
+1	3852
+END samples_per_loc_postfilters
+
+BEGIN missing_samples_per_loc_postfilters
+# Distribution of missing samples for each catalog locus after filtering.
+Absent samples at locus	Count
+0	3852
+END missing_samples_per_loc_postfilters
+
+BEGIN snps_per_loc_postfilters
+# Distribution of the number of SNPs per catalog locus (after filtering).
+n_snps	n_loci
+0	3722
+1	87
+2	29
+3	9
+4	2
+6	2
+8	1
+END snps_per_loc_postfilters
+
+BEGIN loci_per_sample_prefilters
+# Number of loci per individual sample (before filtering).
+sample	n_loci	present_loci	missing_loci	frequency_missing
+NA0106	3852	3852	0	0.0000
+END loci_per_sample_prefilters
+
+BEGIN loci_per_sample
+# Number of loci per individual sample (after filtering).
+sample	n_loci	present_loci	missing_loci	frequency_missing
+NA0106	3852	3852	0	0.0000
+END loci_per_sample
+
+BEGIN variant_sites_per_sample
+# Number of variant sites per individual sample (after filtering).
+sample	n_sites	present_sites	missing_sites	frequency_missing
+NA0106	200	200	0	0.0000
+END variant_sites_per_sample
