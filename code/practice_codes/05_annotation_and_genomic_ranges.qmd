@@ -3,23 +3,103 @@ title: "05_annotation_genomic_ranges"
 editor: visual
 ---
 
-## Quarto
-
-Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
-
-## Running Code
-
-When you click the **Render** button a document will be generated that includes both content and the output of embedded code. You can embed code like this:
-
 ```{r}
-1 + 1
+BiocManager::install(c("Biostrings", "GenomicRanges"))
+```
+Downloading the genome and its annotation
+```{r}
+library(Biostrings)
+library(GenomicRanges)
+
+dir.create("../../data/week05", recursive = TRUE, showWarnings = FALSE)
+dir.create("../../output/week_5_outputs", recursive = TRUE, showWarnings = FALSE)
+
+acc <- "NC_002980.1"
+download.file(paste0("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta&retmode=text&id=", acc),
+              "../../data/week05/chinook-mito.fa")
+download.file(paste0("https://www.ncbi.nlm.nih.gov/sviewer/viewer.cgi?db=nuccore&report=gff3&id=", acc),
+              "../../data/week05/chinook-mito.gff")
+
+genome <- readDNAStringSet("../../data/week05/chinook-mito.fa")
+names(genome) <- acc
+genome   # one circular sequence, 16,644 bp
+```
+Reading the GFF file
+```{r}
+gff <- read.delim("../../data/week05/chinook-mito.gff", header = FALSE, comment.char = "#",
+                  col.names = c("seqid", "source", "type", "start", "end",
+                                "score", "strand", "phase", "attributes"))
+table(gff$type)
+
+# Keep one row per feature and pull the gene product out of the attributes column
+features <- gff[gff$type %in% c("rRNA", "tRNA", "CDS", "D_loop"), ]
+features$product <- sub(".*product=([^;]*).*", "\\1", features$attributes)
+features$product[features$type == "D_loop"] <- "control region (D-loop)"
+features[, c("type", "start", "end", "strand", "product")]
 ```
 
-You can add options to executable code like this
-
+Turn the features into genomic ranges
 ```{r}
-#| echo: false
-2 * 2
+feat_gr <- GRanges(seqnames = features$seqid,
+                   ranges   = IRanges(start = features$start, end = features$end),
+                   strand   = features$strand,
+                   type     = features$type,
+                   product  = features$product)
+feat_gr
+as.data.frame(table(feat_gr$type))   # features per type
+```
+Finding where the primers land
+```{r}
+primers <- data.frame(
+  marker  = c("MiFish-U", "Riaz 12S"),
+  forward = c("GTCGGTAAAACTCGTGCCAGC", "ACTGGGATTAGATACCCC"),
+  reverse = c("CATAGTGGGGTATCTAATCCCAGTTTG", "TAGAACAGGCTCCTCTAG")
+)
+
+find_amplicon <- function(fwd, rev, genome, max_mismatch = 2) {
+  f <- matchPattern(DNAString(fwd), genome[[1]], max.mismatch = max_mismatch)
+  r <- matchPattern(reverseComplement(DNAString(rev)), genome[[1]], max.mismatch = max_mismatch)
+  c(start = start(f)[1], end = end(r)[1])
+}
+
+amp <- t(mapply(find_amplicon, primers$forward, primers$reverse,
+                MoreArgs = list(genome = genome)))
+amp_gr <- GRanges(seqnames = acc,
+                  ranges   = IRanges(start = amp[, "start"], end = amp[, "end"]),
+                  marker   = primers$marker)
+amp_gr
+width(amp_gr)   # amplicon length, primers included
+```
+Annotate the amplicons with overlaps
+```{r}
+hits <- findOverlaps(amp_gr, feat_gr)
+
+annotated <- data.frame(
+  marker       = amp_gr$marker[queryHits(hits)],
+  amp_start    = start(amp_gr)[queryHits(hits)],
+  amp_end      = end(amp_gr)[queryHits(hits)],
+  feature_type = feat_gr$type[subjectHits(hits)],
+  product      = feat_gr$product[subjectHits(hits)],
+  feat_start   = start(feat_gr)[subjectHits(hits)],
+  feat_end     = end(feat_gr)[subjectHits(hits)]
+)
+annotated
+write.csv(annotated, "../../output/week_5_outputs/amplicon-annotation.csv", row.names = FALSE)
+```
+Save the amplicons as a BED file
+```{r}
+bed <- data.frame(chrom = as.character(seqnames(amp_gr)),
+                  start = start(amp_gr) - 1,
+                  end   = end(amp_gr),
+                  name  = amp_gr$marker)
+bed
+write.table(bed, "../../output/week_5_outputs/amplicons.bed", sep = "\t", quote = FALSE,
+            row.names = FALSE, col.names = FALSE)
+
+
 ```
 
-The `echo: false` option disables the printing of code (only output is displayed).
+```{r}
+pintersect(amp_gr[1], amp_gr[2]) 
+```
+

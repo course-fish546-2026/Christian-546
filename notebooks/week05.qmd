@@ -1,44 +1,41 @@
 ---
-title: "Week NN — <topic>"
-author: "<your name>"
-date: today
+title: "Week 5, Annotation and Genomic Ranges"
+author: "Grant Christian"
+date: 11/6/26
 ---
 
-<!--
-Before you push, check:
-  [ ] this .qmd AND its rendered .html are both committed
-  [ ] rendered from a clean session (Session > Restart R, then Render)
-  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
-  [ ] tables and figures are saved under output/weekNN/, not only printed here
-  [ ] nothing under data/raw/ is committed
-  [ ] software, platform, and container/environment are named
-  [ ] the commit link is posted as a comment on your Project Proposal issue
-Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
 -->
 
 ## 1. This week's analysis
 
-<!-- The week's exercise or your project step: commands, code, outputs, and what they mean.
-     Link the files in output/weekNN/. Name the platform (laptop / Raven / Klone) and software versions. -->
+Code available at: 
+See my presentation at: https://drive.google.com/file/d/1kZ_DrazV9IGufIDv0MuU4GhKnj6Jopt1/view?usp=sharing
+Outputs from this analysis available at:
+
+Question 1: I used NC_002980.1. Starting with the GFF file the coordinate system is 1 based. The granges output stays in 1 based coordinate system and finally the BED file output switches to a 0 based coordinate system which is why the line of code: start = start(amp_gr) - 1 exists. 
+
+Question 2: The two amplicons overlap by 24 bases and the gene falls into the 12S ribosomal RNA gene. 
+
+Question 3: This cannot tell us how many salmon were present or how long they have been in the system. eDNA also can't tell us if other species were present and if there could be potential contamination of a sample. 
 
 ## 2. Reflection questions
+1) Why do genome build and coordinate convention matter?
+Genome build is important because it needs to be reproducible. Genome build also can impact how you are assigning organsism especially if the build is changing as gaps are filled in or sequences get changed. Coordinate convention is important because otherwise your results are off by one base pair. This is especially important when converting to a BED file. 
 
-<!-- The 2–3 questions from this week's lecture page, answered with reasoning. -->
+2) What does an overlap between two genomic features show, and what does it not show?
+This shows the features overlap structurally, it does not show why this overlap might be important in a biological sense such as differing species or that your samples are good.
 
-1. 
-2. 
-3. 
+3) What is the clearest current result, diagnostic, or proof-of-work you can show in your mid-quarter update?
+I am able to show a PCA plot of four of my samples. Eventually I want to assign each sample to a population and include all my samples so we can see some clustering. But for now the best I can show is a preliminary and simple PCA plot. 
 
 ## 3. Project progress
+Full progress on project available at: 
 
-<!-- What moved this week, with links to commits, files, or figures. -->
+This week I completed my path to one diagnostic figure output. I ended up with a PCA showing 4 of my samples as one population.
 
 ## 4. Where I'm stuck
-
-<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+Currently I am stuck because I don't know which samples came from with population of eelgrass. I'll need to talk to Brian to understand how the different populations are named. 
 
 ## 5. Next week
-
-<!-- One to three concrete, one-week-sized goals. -->
-
-- 
+1) Figure out differing populations for sample.
+2) Try and run more of my samples succesfully to a PCA. This might require Hyak but I wan't to give Raven a try first. 
