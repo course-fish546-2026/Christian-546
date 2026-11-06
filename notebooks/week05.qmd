@@ -8,9 +8,9 @@ date: 11/6/26
 
 ## 1. This week's analysis
 
-Code available at: 
+Code available at: https://github.com/course-fish546-2026/Christian-546/blob/main/code/practice_codes/05_annotation_and_genomic_ranges.qmd
 See my presentation at: https://drive.google.com/file/d/1kZ_DrazV9IGufIDv0MuU4GhKnj6Jopt1/view?usp=sharing
-Outputs from this analysis available at:
+Outputs from this analysis available at:https://github.com/course-fish546-2026/Christian-546/tree/main/output/week_5_outputs
 
 Question 1: I used NC_002980.1. Starting with the GFF file the coordinate system is 1 based. The granges output stays in 1 based coordinate system and finally the BED file output switches to a 0 based coordinate system which is why the line of code: start = start(amp_gr) - 1 exists. 
 
@@ -29,7 +29,7 @@ This shows the features overlap structurally, it does not show why this overlap 
 I am able to show a PCA plot of four of my samples. Eventually I want to assign each sample to a population and include all my samples so we can see some clustering. But for now the best I can show is a preliminary and simple PCA plot. 
 
 ## 3. Project progress
-Full progress on project available at: 
+Full progress on project analysis code available at: https://github.com/course-fish546-2026/Christian-546/blob/main/code/project_analysis.qmd
 
 This week I completed my path to one diagnostic figure output. I ended up with a PCA showing 4 of my samples as one population.
 
