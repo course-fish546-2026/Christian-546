@@ -1,6 +1,6 @@
 # <Grant Christian> · FISH 546 project
 
-> I am switching my focus to a smaller rad seq dataset looking at perennial and annual sea grass at differing ends of a Washington Bay. I'll have this data by the end of week 02.  
+> I am currently at a working pipeline taking 4 Fastq files to a populationless PCA plot. Designating populations and running more samples are my next steps.
 
 **Course:** FISH 546, Bioinformatics for Environmental Sciences, Autumn 2026 · [course site](https://sr320.github.io/course-fish546-2026/) · [my Project Proposal issue](https://github.com/sr320/course-fish546-2026/issues/<number>)
 
