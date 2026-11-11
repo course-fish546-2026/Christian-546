@@ -18,10 +18,6 @@ gunzip ../data/raw/zr1394_1_s6_R1.fastq.gz
 ```
 
 ```{bash}
-head ../data/raw/zr1394_1_s6_R1.fastq
-```
-
-``{bash}
 ls /home/shared
 /home/shared/FastQC-0.12.1/fastqc 
 ../data/raw/zr1394_1_s6_R1.fastq

@@ -1,5 +1,5 @@
 ---
-title: "Week 04 — Mapping and Alignment"
+title: "Week 03 — Mapping and Alignment"
 author: "Grant Christian"
 date: 8/23/26
 ---
