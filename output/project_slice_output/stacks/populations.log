@@ -1,9 +1,9 @@
-populations v2.68, executed 2026-11-04 17:53:18 (zlib-1.3)
-/home/shared/stacks-2.68/populations -P ../output/project_slice_output/stacks -M ../output/project_slice_output/stacks/popmap.txt -O ../output/project_slice_output/stacks -p 2 -r 0.8 --vcf -t 8
-Locus/sample distributions will be written to '../output/project_slice_output/stacks/populations.log.distribs'.
+populations v2.68, executed 2026-11-11 14:01:44 (zlib-1.3)
+/home/shared/stacks-2.68/populations -P ../../output/project_slice_output/stacks/ -O ../../output/project_slice_output/stacks -p 1 -r 0.5 --fstats --vcf --genepop --structure -t 8
+Locus/sample distributions will be written to '../../output/project_slice_output/stacks/populations.log.distribs'.
 populations parameters selected:
-  Percent samples limit per population: 0.8
-  Locus Population limit: 2
+  Percent samples limit per population: 0.5
+  Locus Population limit: 1
   Percent samples overall: 0
   Minor allele frequency cutoff: 0
   Maximum observed heterozygosity cutoff: 1
@@ -12,28 +12,29 @@ populations parameters selected:
   F-stats kernel smoothing: off
   Bootstrap resampling: off
 
-Parsing population map...
-The population map contained 4 samples, 1 population(s), 1 group(s).
-Working on 4 samples.
+A population map was not specified, all samples will be read from '../../output/project_slice_output/stacks/' as a single popultaion.
+Working on 1 samples.
 Working on 1 population(s):
-    pop1: NA0106, NA0115, NA0116, NA0202
+    defaultpop: NA0106
 Working on 1 group(s) of populations:
-    defaultgrp: pop1
+    defaultgrp: defaultpop
 
-Notice: --min-populations 2 is larger than number of popualtions present, adjusting parameter to 1
-
-SNPs and calls will be written in VCF format to '../output/project_slice_output/stacks/populations.snps.vcf'
-Haplotypes will be written in VCF format to '../output/project_slice_output/stacks/populations.haps.vcf'
-Raw haplotypes will be written to '../output/project_slice_output/stacks/populations.haplotypes.tsv'
-Population-level summary statistics will be written to '../output/project_slice_output/stacks/populations.sumstats.tsv'
-Population-level haplotype summary statistics will be written to '../output/project_slice_output/stacks/populations.hapstats.tsv'
+SNPs and calls will be written in VCF format to '../../output/project_slice_output/stacks/populations.snps.vcf'
+Haplotypes will be written in VCF format to '../../output/project_slice_output/stacks/populations.haps.vcf'
+Polymorphic sites in GenePop format will be written to '../../output/project_slice_output/stacks/populations.snps.genepop'
+Polymorphic loci in GenePop format will be written to '../../output/project_slice_output/stacks/populations.haps.genepop'
+Polymorphic sites in Structure format will be written to '../../output/project_slice_output/stacks/populations.structure'
+Raw haplotypes will be written to '../../output/project_slice_output/stacks/populations.haplotypes.tsv'
+Population-level summary statistics will be written to '../../output/project_slice_output/stacks/populations.sumstats.tsv'
+Population-level haplotype summary statistics will be written to '../../output/project_slice_output/stacks/populations.hapstats.tsv'
 
 Processing data in batches:
   * load a batch of catalog loci and apply filters
   * compute SNP- and haplotype-wise per-population statistics
+  * compute F-statistics
   * write the above statistics in the output files
   * export the genotypes/haplotypes in specified format(s)
-More details in '../output/project_slice_output/stacks/populations.log.distribs'.
+More details in '../../output/project_slice_output/stacks/populations.log.distribs'.
 
 Now processing...
 Chr01 
@@ -43,19 +44,38 @@ Chr04
 Chr05 
 Chr06 
 scaffold_7 
+scaffold_11 
 scaffold_13 
+scaffold_14 
 scaffold_15 
+scaffold_16 
+scaffold_18 
 scaffold_19 
+scaffold_22 
+scaffold_23 
+scaffold_24 
+scaffold_25 
 scaffold_29 
+scaffold_30 
+scaffold_39 
+scaffold_50 
+scaffold_68 
 scaffold_70 
 scaffold_74 
+scaffold_105 
+scaffold_154 
+scaffold_175 
 scaffold_191 
+scaffold_1094 
+scaffold_1107 
+scaffold_1417 
+scaffold_2213 
 
-Removed 7482 loci that did not pass sample/population constraints from 8944 loci.
-Kept 1462 loci, composed of 192399 sites; 1617 of those sites were filtered, 597 variant sites remained.
-    189939 genomic sites, of which 858 were covered by multiple loci (0.5%).
-Mean genotyped sites per locus: 130.59bp (stderr 0.06).
+Removed 0 loci that did not pass sample/population constraints from 3852 loci.
+Kept 3852 loci, composed of 504582 sites; 715 of those sites were filtered, 200 variant sites remained.
+    497735 genomic sites, of which 5681 were covered by multiple loci (1.1%).
+Mean genotyped sites per locus: 130.81bp (stderr 0.04).
 
 Population summary statistics (more detail in populations.sumstats_summary.tsv):
-  pop1: 4 samples per locus; pi: 0.40231; all/variant/polymorphic sites: 190926/597/597; private alleles: 0
+  defaultpop: 1 samples per locus; pi: 1; all/variant/polymorphic sites: 503867/200/200; private alleles: 0
 Populations is done.

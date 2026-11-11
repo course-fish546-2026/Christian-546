@@ -213,5 +213,5 @@
 		"overrepresented_sequences": {
 		}
 	},
-	"command": "/home/shared/fastp -f 6 -i ../data/raw/project_data/fastq_reads/NA0106.1.fq -o ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq "
+	"command": "/home/shared/fastp -f 6 -i ../../data/raw/project_data/fastq_reads/NA0106.1.fq -o ../../data/raw/project_data/trimmed/NA0106.1.trimmed.fq "
 }

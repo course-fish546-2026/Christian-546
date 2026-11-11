@@ -6,20 +6,20 @@ editor: visual
 First step is to look at data given to me.
 
 ```{bash}
-head ../data/raw/project_data/Zmarina_668_v2.0.fa
+head ../../data/raw/project_data/Zmarina_668_v2.0.fa
 ```
 
 Data QC. Looking at the checksum.
 
 ```{bash}
-md5sum ../data/raw/project_data/Zmarina_668_v2.0.fa
+md5sum ../../data/raw/project_data/Zmarina_668_v2.0.fa
 ```
 
 Now running FastQC on one Seagrass data file. The first line of code looks at all programs on raven and then the next line chooses the fastq program and runs it on the file.
 
 ```{bash}
 ls /home/shared/ 
-/home/shared/FastQC-0.12.1/fastqc ../data/raw/project_data/fastq_reads/NA0106.1.fq
+/home/shared/FastQC-0.12.1/fastqc ../../data/raw/project_data/fastq_reads/NA0106.1.fq
 ```
 
 Based on the FastQC report I want to trim off the first 8 base pairs due to an adapter/primer being present. This first code tells me what the program does.
@@ -33,15 +33,15 @@ Now this code takes off the first 10 base pairs and writes the result out as a f
 ```{bash}
 /home/shared/fastp \
 -f 6 \
--i ../data/raw/project_data/fastq_reads/NA0106.1.fq \
--o ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
+-i ../../data/raw/project_data/fastq_reads/NA0106.1.fq \
+-o ../../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 ```
 
 Now I want to check to see how that trimming turned out
 
 ```{bash}
 /home/shared/FastQC-0.12.1/fastqc \
-../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
+../../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 ```
 
 Looks good we removed the first 6 base pairs.
@@ -59,8 +59,8 @@ Samtools then maps it. Then the output is a bam file which is a binary version o
 Now that the bam file is in our project_slice_output directory we can continue to use the sam tools index function: 3) INDEX - This subcommand creates an index file for a sorted BAM file. Indexing allows for efficient random access to specific regions in the BAM file, which is crucial for tools that perform region-based analyses.
 
 ```{bash}
-genome=../data/raw/project_data/Zmarina_668_v2.0.fa
-sample=../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
+genome=../../data/raw/project_data/Zmarina_668_v2.0.fa
+sample=../../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 mkdir -p ../output/project_slice_output
 
 bwa mem -R '@RG\tID:NA0106\tSM:NA0106' -t 8 ${genome} ${sample} \
@@ -69,13 +69,14 @@ bwa mem -R '@RG\tID:NA0106\tSM:NA0106' -t 8 ${genome} ${sample} \
 
 samtools index ../output/project_slice_output/NA0106.1.trimmed.sub.bam
 ```
+
 Okay now I'm beginning the Stacks analysis. First creating directories so I don't have to write in the path every time. Furthermore I'm using gstacks because I have a reference genome
 
 ```{bash}
-genome=../data/raw/project_data/Zmarina_668_v2.0.fa
-bam_file=../output/project_slice_output/NA0106.1.trimmed.sub.bam
-stacks_dir=../output/project_slice_output/stacks
-pca_dir=../output/project_slice_output/pca
+genome=../../data/raw/project_data/Zmarina_668_v2.0.fa
+bam_file=../../output/project_slice_output/NA0106.1.trimmed.sub.bam
+stacks_dir=../../output/project_slice_output/stacks
+pca_dir=../../output/project_slice_output/pca
 
 mkdir -p ${stacks_dir}
 mkdir -p ${pca_dir}
@@ -94,8 +95,8 @@ now running population
 
 ```{bash}
 /home/shared/stacks-2.68/populations \
--P ../output/project_slice_output/stacks/ \
--O ../output/project_slice_output/stacks \
+-P ../../output/project_slice_output/stacks/ \
+-O ../../output/project_slice_output/stacks \
 -p 1 -r 0.5 \
 --fstats \
 --vcf --genepop --structure \
@@ -103,6 +104,3 @@ now running population
 
 ```
 
-```{bash}
-/home/shared/fastp -h
-```

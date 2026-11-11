@@ -1,37 +1,35 @@
-gstacks v2.68, executed 2026-11-04 17:53:15 (zlib-1.3)
-/home/shared/stacks-2.68/gstacks -I ../output/project_slice_output -M ../output/project_slice_output/stacks/popmap.txt -O ../output/project_slice_output/stacks -S .1.trimmed.sub.bam -t 8
-Locus/sample distributions will be written to '../output/project_slice_output/stacks/gstacks.log.distribs'.
+gstacks v2.68, executed 2026-11-11 14:01:19 (zlib-1.3)
+/home/shared/stacks-2.68/gstacks -B ../../output/project_slice_output/NA0106.1.trimmed.sub.bam -O ../../output/project_slice_output/stacks
+Locus/sample distributions will be written to '../../output/project_slice_output/stacks/gstacks.log.distribs'.
 
 Configuration for this run:
   Input mode: reference-based
-  Population map: '../output/project_slice_output/stacks/popmap.txt'
-  Input files: 4, e.g. '../output/project_slice_output/NA0106.1.trimmed.sub.bam'
-  Output to: '../output/project_slice_output/stacks/'
+  Input files: 1, e.g. '../../output/project_slice_output/NA0106.1.trimmed.sub.bam'
+  Output to: '../../output/project_slice_output/stacks/'
   Model: marukilow (var_alpha: 0.01, gt_alpha: 0.05)
 
 Reading BAM headers...
 Processing all loci...
 1K...
 2K...
-5K...
 done.
 
-Read 1496857 BAM records:
-  kept 1423158 primary alignments (95.3%), of which 0 reverse reads
+Read 337145 BAM records:
+  kept 319214 primary alignments (94.9%), of which 0 reverse reads
   skipped 0 primary alignments with insufficient mapping qualities (0.0%)
-  skipped 70969 excessively soft-clipped primary alignments (4.7%)
+  skipped 17286 excessively soft-clipped primary alignments (5.1%)
   skipped 0 unmapped reads (0.0%)
   skipped some suboptimal (secondary/supplementary) alignment records
 
   Per-sample stats (details in 'gstacks.log.distribs'):
-    read 374214.2 records/sample (280873-440391)
-    kept 94.7%-95.5% of these
+    read 337145.0 records/sample (337145-337145)
+    kept 94.7%-94.7% of these
 
-Built 8944 loci comprising 1423158 forward reads and 0 matching paired-end reads; mean insert length was 0.0 (sd: nan).
+Built 3852 loci comprising 319214 forward reads and 0 matching paired-end reads; mean insert length was 0.0 (sd: nan).
 
-Genotyped 8944 loci:
-  effective per-sample coverage: mean=169.5x, stdev=38.3x, min=120.1x, max=213.6x
+Genotyped 3852 loci:
+  effective per-sample coverage: mean=82.9x, stdev=0.0x, min=82.9x, max=82.9x
   mean number of sites per locus: 130.8
-  a consistent phasing was found for 237 of out 256 (92.6%) diploid loci needing phasing
+  a consistent phasing was found for 43 of out 43 (100.0%) diploid loci needing phasing
 
 gstacks is done.
