@@ -1,7 +1,7 @@
 ---
 title: "Week 03 — Mapping and Alignment"
 author: "Grant Christian"
-date: 8/23/26
+date: 9/23/26
 ---
 
 <!--
@@ -27,6 +27,7 @@ Mapping reads requires a reference genome and is a comparative process comparing
 You would have to inspect that the number of input reads is consistent, and that the output of the file looks like the correct size and format. It would also be useful to do a head command to see the first several lines of the results.  
 
 3) What is the smallest meaningful workflow slice you can run for your project this week?
+The smallest meaningful workflow slice is taking my one sample and running it through gstacks and population analysis. I was hoping to make a PCA with the one datapoint but you can't do that.
 
 ## 3. Project progress
 Got access to my data and ran BWA and Samtools analysis to get a bam file and bai file. Code is in Christian-546/code/project_analysis.qmd 

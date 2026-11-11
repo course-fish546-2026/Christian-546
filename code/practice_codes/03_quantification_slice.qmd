@@ -61,13 +61,13 @@ Now that the bam file is in our project_slice_output directory we can continue t
 ```{bash}
 genome=../../data/raw/project_data/Zmarina_668_v2.0.fa
 sample=../../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
-mkdir -p ../output/project_slice_output
+mkdir -p ../../output/project_slice_output
 
 bwa mem -R '@RG\tID:NA0106\tSM:NA0106' -t 8 ${genome} ${sample} \
   | samtools view -b -q 30 \
-  | samtools sort -@ 8 -o ../output/project_slice_output/NA0106.1.trimmed.sub.bam
+  | samtools sort -@ 8 -o ../../output/project_slice_output/NA0106.1.trimmed.sub.bam
 
-samtools index ../output/project_slice_output/NA0106.1.trimmed.sub.bam
+samtools index ../../output/project_slice_output/NA0106.1.trimmed.sub.bam
 ```
 
 Okay now I'm beginning the Stacks analysis. First creating directories so I don't have to write in the path every time. Furthermore I'm using gstacks because I have a reference genome
