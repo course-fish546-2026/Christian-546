@@ -2,3 +2,105 @@
 title: "Variant Calls and Population Signals"
 editor: visual
 ---
+First we download the vcf (variant call format) and population map 
+```{r}
+dir.create("../../data/week06", recursive = TRUE, showWarnings = FALSE)
+dir.create("../../output/week_6_outputs", recursive = TRUE, showWarnings = FALSE)
+
+base <- "https://raw.githubusercontent.com/course-fish546-2026/Roberts-546/main"
+download.file(paste0(base, "/output/04-stacks-demo/populations/populations.snps.vcf"),
+              "../../data/week06/eelgrass-demo.vcf")
+download.file(paste0(base, "/data/stacks-demo/popmap.tsv"),
+              "../../data/week06/popmap.tsv")
+
+
+```
+Then we read the header of the VCF. This gives information about each column of data in the file
+```{r}
+lines  <- readLines("../../data/week06/eelgrass-demo.vcf")
+header <- lines[startsWith(lines, "##")]
+header
+```
+Now to read the variant table. After the header comes one row per SNP. The first nine columns describe the variant, and each column after that is one sample.
+```{r}
+vcf <- read.delim("../../data/week06/eelgrass-demo.vcf", comment.char = "",
+                  skip = length(header), check.names = FALSE)
+names(vcf)[1] <- "CHROM"   # was "#CHROM"
+dim(vcf)                   # 213 SNPs; 9 fixed columns + 20 samples
+vcf[1:3, 1:10]
+
+samples <- names(vcf)[10:ncol(vcf)]
+popmap  <- read.delim("../../data/week06/popmap.tsv", header = FALSE, col.names = c("sample", "pop"))
+stopifnot(all(popmap$sample == samples))
+```
+Next we pull out the genotypes and depth information. Each sample cell looks like 0/1:15:9,6:40:.... The FORMAT column says what the pieces are: GT:DP:AD:GQ:GL. GT is the genotype (0 = REF allele, 1 = ALT allele, ./. = missing), and DP is the read depth. The output here are the missing genotypes from the samples. 
+```{r}
+gt <- sapply(vcf[, samples], function(x) sub(":.*", "", x))
+# Missing genotypes ("./.") have no depth, so they become NA
+dp <- suppressWarnings(sapply(vcf[, samples],
+                              function(x) as.numeric(sub("^[^:]*:([^:]*):.*", "\\1", x))))
+rownames(gt) <- rownames(dp) <- vcf$ID
+table(gt)
+
+# Count ALT alleles per genotype: 0, 1, or 2
+alt <- apply(gt, 2, function(g) c("0/0" = 0, "0/1" = 1, "1/1" = 2)[g])
+rownames(alt) <- vcf$ID
+
+colSums(is.na(alt))   # missing genotypes per sample
+```
+Now we summarize each SNP. The minor allele output chart shows the minor alleles % of frequency on the x and the number of times an allele with that % appears on the y axis. 
+
+Higher MAF variants are better for population analysis because:
+1) More statistical power: Common variants appear in more individuals, giving you more data to work with
+2) Better frequency estimates: You can estimate allele frequencies more reliably when variants are common
+3) Clearer population signals: Population structure and differentiation are easier to detect with common variants
+4) Fewer missing data issues: Rare variants often have more missing genotypes; common variants don't
+```{r}
+snps <- data.frame(
+  id         = vcf$ID,
+  locus      = vcf$CHROM,
+  pos        = vcf$POS,
+  n_called   = rowSums(!is.na(alt)),
+  mean_depth = rowMeans(dp, na.rm = TRUE),
+  alt_freq   = rowSums(alt, na.rm = TRUE) / (2 * rowSums(!is.na(alt)))
+)
+snps$maf <- pmin(snps$alt_freq, 1 - snps$alt_freq)   # minor allele frequency
+summary(snps)
+hist(snps$maf, breaks = 20, main = "Minor allele frequency", xlab = "MAF")
+```
+6. Filter, and count before and after
+Keep SNPs genotyped in at least 18 of the 20 plants and with a minor allele frequency of at least 0.05.
+
+```{r}
+keep <- snps$n_called >= 15 & snps$maf >= 0.1
+nrow(snps)   # before
+sum(keep)    # after
+table(called_18 = snps$n_called >= 15, maf_05 = snps$maf >= 0.1)
+summary(snps)
+
+```
+Finally we are comparing the two sites. Red dots shows SNPs that are different by more than 0.5 between each other. These will be the SNPs that are most useful for telling the two populations apart. 
+```{r}
+filtered <- snps[keep, ]
+is_pb <- popmap$pop == "PB"
+af <- function(a) rowSums(a, na.rm = TRUE) / (2 * rowSums(!is.na(a)))
+
+filtered$freq_PB   <- af(alt[keep, is_pb])
+filtered$freq_SJ   <- af(alt[keep, !is_pb])
+filtered$freq_diff <- abs(filtered$freq_PB - filtered$freq_SJ)
+filtered <- filtered[order(-filtered$freq_diff), ]
+head(filtered, 10)
+
+png("../../output/week_6_outputs/allele-frequency-plot.png", width = 800, height = 600)
+
+plot(filtered$freq_PB, filtered$freq_SJ, xlim = c(0, 1), ylim = c(0, 1),
+     xlab = "ALT allele frequency, PB", ylab = "ALT allele frequency, SJ",
+     pch = 19, col = ifelse(filtered$freq_diff > 0.5, "red", "grey40"))
+abline(0, 1, lty = 2)   # SNPs on this line have the same frequency at both sites
+
+dev.off()
+
+write.csv(filtered, "../../output/week_6_outputs/snp-summary-filtered.csv", row.names = FALSE)
+sum(filtered$freq_diff > 0.5)
+```
+

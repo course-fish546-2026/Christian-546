@@ -1,33 +1,40 @@
 ---
-title: "Week NN — <topic>"
-author: "<your name>"
-date: today
+title: "Week 06 — Variants and Population Flags"
+author: "Grant Christian"
+date: 11/13/26
 ---
-
-<!--
-Before you push, check:
-  [ ] this .qmd AND its rendered .html are both committed
-  [ ] rendered from a clean session (Session > Restart R, then Render)
-  [ ] paths are relative, not absolute: from notebooks/, use ../ (e.g. ../output/weekNN/)
-  [ ] tables and figures are saved under output/weekNN/, not only printed here
-  [ ] nothing under data/raw/ is committed
-  [ ] software, platform, and container/environment are named
-  [ ] the commit link is posted as a comment on your Project Proposal issue
-Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entry-rubric
--->
 
 ## 1. This week's analysis
 
-<!-- The week's exercise or your project step: commands, code, outputs, and what they mean.
-     Link the files in output/weekNN/. Name the platform (laptop / Raven / Klone) and software versions. -->
+[Week 6 Code](../../code/practice_codes/06_variants_populationsignals.qmd)
+
+Post Code Questions: 1) What the INFO and FORMAT fields in this VCF contain. This file has no QUAL score (.). What does that mean for filtering? - In this Variant Call Format (VCF) the INFO line tells you the number of samples with a specific variant (NS) and and the alternative allele frequency at that location (AF). The FORMAT shows GT:DP:AD:GQ:GL which represent the genotype, the depth, the allelic depth, genotype quality, and genotype likelyhood. In practice this data looks like: 0/1:15:9,6:40:-18.29,0.00,-30.37. There is now quality score which means that there could be SNPs that are low quality included in the analyis, increasing the potential for errors.
+
+2)  Your before and after counts, and why the MAF filter removed nothing here:
+
+-   Before: 213 After: 194. MAF filter didn't remove anything because there were no values of MAF under 0.05.
+
+3)  Change one threshold (for example n_called \>= 20, or maf \>= 0.2) and report how the counts and the number of strongly different SNPs change.
+
+-   I changed n_called \>= 15 and maf \>= .10 and got 200 outputs.
+
+4)  A caveats paragraph. With 10 plants per site, how much would you trust a single SNP's frequency difference? What would you need before calling a SNP a sign of local adaptation?
+
+-   With only 10 plants I would want depth to be incredibly high to ensure that a single SNP's frequency was real and not an effect of a small sample size. By increasing depth we have a higher statistical power to apply to the frequency differences. You would need to ensure that the populations were statistically significant from each other and with only 10 samples this would be hard to differentiate without great depth of sequencing. You would also want to see sample specific changes in multiple SNP's as one SNP could be considered random noise.
+
+[SNP Summary](../output/week_6_outputs/snp-summary-filtered.csv)
+
+Here is the allele frequency plot:
+
+![](images/allele-frequency-plot.png)
 
 ## 2. Reflection questions
 
-<!-- The 2–3 questions from this week's lecture page, answered with reasoning. -->
+1)  What does a variant call represent? A variant call represents a different allele presence in a sample vs a genomic reference. The call describes where it is and what the difference is (SNP, Indel, CNV, Inversion, Translocation).
 
-1. 
-2. 
-3. 
+2)  How can read depth, genotype quality, or filtering thresholds change a biological interpretation? These can impact your statistical confidence in a genotype so that managers can be more confident if allele frequencies are different among populations on the landscape. Specifically, depth will tell you how confident you are that a variant is not just a sequencing error. Genotype quality can tell you the quality of the read, and filter thresholds can remove variants that are weak and may not actually represent true population differences.
+
+3)  What is your strongest current project output, and what is the riskiest step remaining? My strongest current project output is a PCA with 4 samples. I am in the process of running 200 samples in this analysis to get a PCA of all my samples. This is a risky step going forward as I might need more computing power.
 
 ## 3. Project progress
 
@@ -41,4 +48,4 @@ Rubric: https://sr320.github.io/course-fish546-2026/how-we-work.html#weekly-entr
 
 <!-- One to three concrete, one-week-sized goals. -->
 
-- 
+-   
