@@ -2,50 +2,61 @@
 title: "Seagrass Genetic Analysis"
 editor: visual
 ---
+
 First step is to look at data given to me.
+
 ```{bash}
 head ../data/raw/project_data/Zmarina_668_v2.0.fa
 ```
+
 Data QC. Looking at the checksum.
+
 ```{bash}
 md5sum ../data/raw/project_data/Zmarina_668_v2.0.fa
 ```
+
 Now running FastQC on one Seagrass data file. The first line of code looks at all programs on raven and then the next line chooses the fastq program and runs it on the file.
+
 ```{bash}
 ls /home/shared/ 
 /home/shared/FastQC-0.12.1/fastqc ../data/raw/project_data/fastq_reads/NA0106.1.fq
 ```
+
 Based on the FastQC report I want to trim off the first 8 base pairs due to an adapter/primer being present. This first code tells me what the program does.
+
 ```{bash}
 /home/shared/fastp -h
 ```
+
 Now this code takes off the first 10 base pairs and writes the result out as a file under the -o directory.
+
 ```{bash}
 /home/shared/fastp \
 -f 6 \
 -i ../data/raw/project_data/fastq_reads/NA0106.1.fq \
 -o ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 ```
+
 Now I want to check to see how that trimming turned out
+
 ```{bash}
 /home/shared/FastQC-0.12.1/fastqc \
 ../data/raw/project_data/trimmed/NA0106.1.trimmed.fq
 ```
+
 Looks good we removed the first 6 base pairs.
 
-Okay now we want to use BWA to align our practice sample with our reference genome and Samtools to align it. 
+Okay now we want to use BWA to align our practice sample with our reference genome and Samtools to align it.
 
-This first code chunk established my reference genome and my singular trimmed file then aligns the trimmed file to the reference. '@RG\tID:NA0106\tSM:NA0106' is a line of code that adds the read group information later needed in my analyis. @RG is the read group tag, \t is a seperator, ID: NA0106 is the identifier for this sequencing run, SM: NA0106 is the sample name. Output of BWA is a SAM text file. 
-
+This first code chunk established my reference genome and my singular trimmed file then aligns the trimmed file to the reference. '@RG\tID:NA0106\tSM:NA0106' is a line of code that adds the read group information later needed in my analyis. @RG is the read group tag, \t is a seperator, ID: NA0106 is the identifier for this sequencing run, SM: NA0106 is the sample name. Output of BWA is a SAM text file.
 
 Samtools then maps it. Then the output is a bam file which is a binary version of a sam file (smaller) in the project_slice_output folder.
 
-1) VIEW: This subcommand is used to convert between SAM and BAM file formats, filter alignments, and extract specific reads or regions from the input files. It can also output only alignments with specific flags, such as mapped or unmapped reads. -q 30 is keeping only reads with a 30 or better phred score. -b outputs as a bam file
+1)  VIEW: This subcommand is used to convert between SAM and BAM file formats, filter alignments, and extract specific reads or regions from the input files. It can also output only alignments with specific flags, such as mapped or unmapped reads. -q 30 is keeping only reads with a 30 or better phred score. -b outputs as a bam file
 
-2) SORT: This subcommand sorts alignments by their chromosomal coordinates. Sorting is essential for many downstream analyses, as it enables faster access to specific regions of interest and ensures compatibility with other tools.
+2)  SORT: This subcommand sorts alignments by their chromosomal coordinates. Sorting is essential for many downstream analyses, as it enables faster access to specific regions of interest and ensures compatibility with other tools.
 
-Now that the bam file is in our project_slice_output directory we can continue to use the sam tools index function:
-3) INDEX - This subcommand creates an index file for a sorted BAM file. Indexing allows for efficient random access to specific regions in the BAM file, which is crucial for tools that perform region-based analyses.
+Now that the bam file is in our project_slice_output directory we can continue to use the sam tools index function: 3) INDEX - This subcommand creates an index file for a sorted BAM file. Indexing allows for efficient random access to specific regions in the BAM file, which is crucial for tools that perform region-based analyses.
 
 ```{bash}
 genome=../data/raw/project_data/Zmarina_668_v2.0.fa
@@ -60,6 +71,7 @@ samtools index ../output/project_slice_output/NA0106.1.trimmed.sub.bam
 ```
 
 Okay now I'm beginning the Stacks analysis. First creating directories so I don't have to write in the path every time. Furthermore I'm using gstacks because I have a reference genome
+
 ```{bash}
 genome=../data/raw/project_data/Zmarina_668_v2.0.fa
 bam_file=../output/project_slice_output/NA0106.1.trimmed.sub.bam
@@ -80,6 +92,7 @@ mkdir -p ${pca_dir}
 ```
 
 now running population
+
 ```{bash}
 /home/shared/stacks-2.68/populations \
 -P ../output/project_slice_output/stacks/ \
@@ -90,11 +103,12 @@ now running population
 -t 8
 
 ```
+
 ```{bash}
 /home/shared/fastp -h
 ```
 
-We've got the pipeline down for one sample. Now lets write it for 4 simultaneously so that we can get a PCA graph to compare some samples. 
+We've got the pipeline down for one sample. Now lets write it for 4 simultaneously so that we can get a PCA graph to compare some samples.
 
 ```{bash}
 # Step 1: Setup. Setting variables and directories so that they don't always need to be retyped
@@ -155,7 +169,9 @@ EOF
 
 cat ${STACKS_DIR}/popmap.txt
 
-# Step 4: Run Gstacks to align samples to the reference genome
+# INSTEAD OF RUNNING STEP 4 AN D5 RUN REF MAP
+
+Step 4: Run Gstacks to align samples to the reference genome
 
 /home/shared/stacks-2.68/gstacks \
   -I ${ALIGN_DIR} \
@@ -171,12 +187,13 @@ cat ${STACKS_DIR}/popmap.txt
   -M ${STACKS_DIR}/popmap.txt \
   -O ${STACKS_DIR} \
   -p 2 \
-  -r 0.8 \
+  -r 0.8 \     #INSTEAD OF THESE TAGS RUN SNPFILTR INSTEAD 
   --vcf \
   -t 8
 ```
 
 install packages for pca
+
 ```{r}
 install.packages("tidyverse")
 install.packages("vcfR")
@@ -184,9 +201,12 @@ library(tidyverse)
 library(vcfR)
 ```
 
-Now to produce the PCA chart 
+Now to produce the PCA chart
+
 ```{r}
-# Read VCF
+#GL PCA INSTEAD
+
+Read VCF
 vcf <- read.vcfR("../output/project_slice_output/stacks/populations.snps.vcf")
 
 # Extract genotypes (0, 1, 2 = allele count)
@@ -235,6 +255,3 @@ pca_all <- run_pca(geno_mat)
 plot_pca(pca_all, "Seagrass PCA")
 ggsave("../output/project_slice_output/pca/pca_plot.png", dpi = 300)
 ```
-
-
-

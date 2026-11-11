@@ -38,4 +38,4 @@ Currently I am stuck because I don't know which samples came from with populatio
 
 ## 5. Next week
 1) Figure out differing populations for sample.
-2) Try and run more of my samples succesfully to a PCA. This might require Hyak but I wan't to give Raven a try first. 
+2) Try and run more of my samples succesfully to a PCA. This might require Hyak but I want to give Raven a try first. 
