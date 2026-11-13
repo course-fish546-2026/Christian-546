@@ -26,4 +26,4 @@ By Week 10 I will have a PCA graph comparing the 4 separate populations of Sea G
 
 ## Data availability
 
-<Where the raw data live, how they were named, and where the checksums are.>
+The raw FastQ reads came from Bryan Briones Ortiz, a Post-Doc in Lorenz Hauser's lab. They are names NA"Sample Number." Checksums are created as a part of the project code process.
