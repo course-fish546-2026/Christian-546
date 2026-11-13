@@ -2,6 +2,7 @@
 title: "Seagrass Genetic Analysis"
 editor: visual
 ---
+
 We've got the pipeline down for one sample (03_quantification_slice). Now lets write it for 4 simultaneously so that we can get a PCA graph to compare some samples.
 
 ```{bash}

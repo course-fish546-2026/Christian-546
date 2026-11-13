@@ -38,14 +38,14 @@ Here is the allele frequency plot:
 
 ## 3. Project progress
 
-<!-- What moved this week, with links to commits, files, or figures. -->
+This week I spent way more time than I thought just getting my full dataset into Raven. I had to download from LOLO and then utilize an external drive to zip it and transfer onto Raven. Ultimately I got all 200+ samples into Raven and am ready to start coding for the entire dataset next week. [Uploaded Data](../../data/raw/project_data/fastq_reads)
 
 ## 4. Where I'm stuck
 
-<!-- Specific problems, what you tried, and any linked Help Request. Or "none". -->
+I got around it but is there a way I could have uploaded straight to Raven from LOLO?
 
 ## 5. Next week
 
-<!-- One to three concrete, one-week-sized goals. -->
+1\) Create population groupings from my samples using the reference sheet.
 
--   
+2\) Run code for all my samples and see what happens!
