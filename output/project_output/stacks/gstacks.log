@@ -1,0 +1,41 @@
+gstacks v2.68, executed 2026-11-20 09:47:37 (zlib-1.3)
+/home/shared/stacks-2.68/gstacks -I ../output/project_output/bwa -M ../data/raw/project_data/map_LH.txt -O ../output/project_output/stacks -S .1.trimmed.sub.bam -t 8
+Locus/sample distributions will be written to '../output/project_output/stacks/gstacks.log.distribs'.
+
+Configuration for this run:
+  Input mode: reference-based
+  Population map: '../data/raw/project_data/map_LH.txt'
+  Input files: 155, e.g. '../output/project_output/bwa/NA0106.1.trimmed.sub.bam'
+  Output to: '../output/project_output/stacks/'
+  Model: marukilow (var_alpha: 0.01, gt_alpha: 0.05)
+
+Reading BAM headers...
+Processing all loci...
+1K...
+2K...
+5K...
+10K...
+20K...
+50K...
+100K...
+done.
+
+Read 54775215 BAM records:
+  kept 52389950 primary alignments (95.8%), of which 0 reverse reads
+  skipped 0 primary alignments with insufficient mapping qualities (0.0%)
+  skipped 2299055 excessively soft-clipped primary alignments (4.2%)
+  skipped 0 unmapped reads (0.0%)
+  skipped some suboptimal (secondary/supplementary) alignment records
+
+  Per-sample stats (details in 'gstacks.log.distribs'):
+    read 353388.5 records/sample (11310-843100)
+    kept 87.4%-97.3% of these
+
+Built 198654 loci comprising 52389950 forward reads and 0 matching paired-end reads; mean insert length was 0.0 (sd: nan).
+
+Genotyped 198654 loci:
+  effective per-sample coverage: mean=210.4x, stdev=85.9x, min=9.7x, max=469.0x
+  mean number of sites per locus: 130.7
+  a consistent phasing was found for 10593 of out 12652 (83.7%) diploid loci needing phasing
+
+gstacks is done.

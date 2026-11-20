@@ -5,6 +5,9 @@ output/week_2_outputs/trimmed_zr1394_1_s6_R1.fastq
 *.fastq
 *.bam
 data/week6/*
+*.bai
+*.calls
+*.tsv
 
 # Quarto / R
 /.quarto/

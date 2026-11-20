@@ -1,0 +1,151 @@
+populations v2.68, executed 2026-11-20 09:51:21 (zlib-1.3)
+/home/shared/stacks-2.68/populations -P ../output/project_output/stacks -M ../data/raw/project_data/map_LH.txt -O ../output/project_output/stacks -p 4 --vcf -t 8
+Locus/sample distributions will be written to '../output/project_output/stacks/populations.log.distribs'.
+populations parameters selected:
+  Percent samples limit per population: 0
+  Locus Population limit: 4
+  Percent samples overall: 0
+  Minor allele frequency cutoff: 0
+  Maximum observed heterozygosity cutoff: 1
+  Applying Fst correction: none.
+  Pi/Fis kernel smoothing: off
+  F-stats kernel smoothing: off
+  Bootstrap resampling: off
+
+Parsing population map...
+The population map contained 155 samples, 4 population(s), 2 group(s).
+Working on 155 samples.
+Working on 4 population(s):
+    A: NA0106, NA0115, NA0116, NA0202, NA0203, NA0212, NA0216, NA0222, NA0224, NA0225, NA0311, NA0408, NA0409, NA0413, NA0419, NA0424, 
+       NA0425, NA0511, NA0512, NA0515, NA0601, NA0604, NA0606, NA0608, NA0610, NA0614, NA0616, NA0621, NA0622, NA0704, NA0803, NA0805, 
+       NA0807, NA0810, NA0813, NA0816, NA0818, NA0903, NA0905, NA0909, NA0922, NA1002, NA1008, NA1014, NA1018, NA5116
+    B: NP0101, NP0104, NP0112, NP0120, NP0201, NP0203, NP0215, NP0222, NP0302, NP0304, NP0306, NP0310, NP0315, NP0316, NP0319, NP0320, 
+       NP0407, NP0409, NP0412, NP0413, NP0414, NP0415, NP0504, NP0517, NP0605, NP0607, NP0608, NP0610, NP0614, NP0617, NP0624, NP0625, 
+       NP0710, NP0713, NP0718, NP0720, NP0804, NP0807, NP0810, NP0824, NP0915, NP0917, NP0935, NP1008, NP1020
+    D: SA0103, SA0104, SA0105, SA0108, SA0109, SA0110, SA0115, SA0117, SA0118, SA0123, SA0302, SA0305, SA0318, SA0321, SA0324, SA0325, 
+       SA0504, SA0505, SA0507, SA0511, SA0515, SA0516, SA0517, SA0519, SA0524, SA0703, SA0707, SA0709, SA0710, SA0712, SA0714, SA0715, 
+       SA0716, SA0718, SA0722, SA0914, SA0917, SA5703, SA5722
+    E: SP0206, SP0210, SP0213, SP0214, SP0216, SP0217, SP0219, SP0222, SP0223, SP0407, SP0410, SP0415, SP0419, SP0420, SP0423, SP0601, 
+       SP0603, SP0606, SP0611, SP0614, SP0616, SP0617, SP0618, SP0803, SP0812
+Working on 2 group(s) of populations:
+    Annual: A, D
+    Perennial: B, E
+
+SNPs and calls will be written in VCF format to '../output/project_output/stacks/populations.snps.vcf'
+Haplotypes will be written in VCF format to '../output/project_output/stacks/populations.haps.vcf'
+Raw haplotypes will be written to '../output/project_output/stacks/populations.haplotypes.tsv'
+Population-level summary statistics will be written to '../output/project_output/stacks/populations.sumstats.tsv'
+Population-level haplotype summary statistics will be written to '../output/project_output/stacks/populations.hapstats.tsv'
+
+Processing data in batches:
+  * load a batch of catalog loci and apply filters
+  * compute SNP- and haplotype-wise per-population statistics
+  * write the above statistics in the output files
+  * export the genotypes/haplotypes in specified format(s)
+More details in '../output/project_output/stacks/populations.log.distribs'.
+
+Now processing...
+Chr01 
+Chr02 
+Chr03 
+Chr04 
+Chr05 
+Chr06 
+scaffold_7 
+scaffold_11 
+scaffold_12 
+scaffold_13 
+scaffold_14 
+scaffold_15 
+scaffold_16 
+scaffold_18 
+scaffold_19 
+scaffold_22 
+scaffold_23 
+scaffold_24 
+scaffold_25 
+scaffold_28 
+scaffold_29 
+scaffold_30 
+scaffold_36 
+scaffold_38 
+scaffold_39 
+scaffold_41 
+scaffold_43 
+scaffold_47 
+scaffold_48 
+scaffold_50 
+scaffold_54 
+scaffold_65 
+scaffold_67 
+scaffold_68 
+scaffold_70 
+scaffold_74 
+scaffold_98 
+scaffold_104 
+scaffold_105 
+scaffold_109 
+scaffold_110 
+scaffold_113 
+scaffold_122 
+scaffold_123 
+scaffold_128 
+scaffold_133 
+scaffold_135 
+scaffold_136 
+scaffold_145 
+scaffold_152 
+scaffold_154 
+scaffold_160 
+scaffold_161 
+scaffold_172 
+scaffold_175 
+scaffold_189 
+scaffold_191 
+scaffold_213 
+scaffold_225 
+scaffold_237 
+scaffold_246 
+scaffold_247 
+scaffold_251 
+scaffold_252 
+scaffold_253 
+scaffold_256 
+scaffold_301 
+scaffold_400 
+scaffold_415 
+scaffold_430 
+scaffold_444 
+scaffold_448 
+scaffold_464 
+scaffold_524 
+scaffold_532 
+scaffold_551 
+scaffold_705 
+scaffold_767 
+scaffold_858 
+scaffold_901 
+scaffold_989 
+scaffold_1003 
+scaffold_1094 
+scaffold_1107 
+scaffold_1114 
+scaffold_1318 
+scaffold_1394 
+scaffold_1417 
+scaffold_1439 
+scaffold_1442 
+scaffold_1696 
+scaffold_2213 
+
+Removed 0 loci that did not pass sample/population constraints from 198654 loci.
+Kept 198654 loci, composed of 26004018 sites; 0 of those sites were filtered, 7013 variant sites remained.
+    22791247 genomic sites, of which 2782166 were covered by multiple loci (12.2%).
+Mean genotyped sites per locus: 130.72bp (stderr 0.00).
+
+Population summary statistics (more detail in populations.sumstats_summary.tsv):
+  A: 24.325 samples per locus; pi: 0.14221; all/variant/polymorphic sites: 7274211/5961/3214; private alleles: 1384
+  B: 23.401 samples per locus; pi: 0.15311; all/variant/polymorphic sites: 8728987/6048/3230; private alleles: 1282
+  D: 20.747 samples per locus; pi: 0.129; all/variant/polymorphic sites: 6554492/5674/2813; private alleles: 1086
+  E: 14.132 samples per locus; pi: 0.14475; all/variant/polymorphic sites: 7671472/5917/2599; private alleles: 1060
+Populations is done.
