@@ -112,7 +112,6 @@ STACKS_DIR="../output/project_output/stacks"
   --vcf \
   -t 8
 ```
-```
 
 install packages for pca
 
@@ -122,28 +121,24 @@ library(vcfR)
 ```
 
 Now to produce the PCA chart
-```{r}
-
-```
 
 ```{r}
-#GL PCA INSTEAD
-
 #Read VCF
 vcf <- read.vcfR("../output/project_output/stacks/populations.snps.vcf")
 
-# Extract genotypes (0, 1, 2 = allele count)
-geno_mat <- extract.gt(vcf, element = "GT")
-dim(geno_mat)
-colnames(geno_mat)
-geno_mat <- apply(geno_mat, 2, function(x) {
-  as.numeric(sapply(strsplit(x, "/"), function(y) sum(as.numeric(y), na.rm = TRUE)))
+# Extract genotypes (0, 1, 2 = allele count). This step pulls the genotype for every sample from each SNP. The result is a text matrix: rows are SNP's, columns are samples.
+geno_matrix <- extract.gt(vcf, element = "GT")
+
+#this step converts the genotypes in the matrix to numbers. First apply(geno_mat, 2, function(x) applies a function to each column (2 is columns). Then as.numeric converts the text to numbers. strsplit(x, "/") splits each pair of alleles in the genotype. Sum adds the values (0,1,2). na.rm=TRUE ignores missing values inside the sum.
+
+geno_matrix <- apply(geno_matrix, 2, function(x) {
+as.numeric(sapply(strsplit(x, "/"), function(y) sum(as.numeric(y), na.rm = TRUE)))
 })
 
-# Transpose: From SNPS to samples
-geno_mat <- t(geno_mat)
+# Transpose: From SNPS to samples. The t() swaps rows and columns. This is important to PCA output.
+geno_matrix <- t(geno_matrix)
 
-# Population map 
+# Population map. read.delim reads a tab separated file.. sep = "\t" says the columns are separated by tabs
 popmap <- read.delim(
   "../data/raw/project_data/map_LH.txt",
   header = FALSE,
@@ -151,37 +146,176 @@ popmap <- read.delim(
   col.names = c("sample", "pop", "life_history")
 ) 
 
-# PCA functions 
+# Defining PCA functions. This step fills each missing genotype with the average SNP value across the samples.   
 impute_mean <- function(m) {
   apply(m, 2, function(x) { x[is.na(x)] <- mean(x, na.rm = TRUE); x })
 }
 
+# impute_mean(m) fills missing values first. m[, apply(m,2,var)>0, drop = true] takes only SNPs that vary. prcomp runs the PCA and center=TRUE subtracts each SNP's mean. scale=FALSE leaves SNP values unscaled.
+# The next lines finish run_pca by calculating how much variation each PC explains. Var_exp line deals with PC standard deviation and calculates the percentage which is later expressed in the ggplot code with res$var_exp[1]. The result of this code line is a vector that tells you how much of the total genetic variation each PC captures as a percentage. Then the scores item picks out the highest two impact PCs from the pca$x score matrix. as_tibble changes the matrix to a table and rownames moves the names into a new column called sample which is then left joined to our population map. List bundles the results into one table object
 run_pca <- function(m) {
   m <- impute_mean(m)
   m <- m[, apply(m, 2, var) > 0, drop = TRUE]
   pca <- prcomp(m, center = TRUE, scale. = FALSE)
   var_exp <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
-  scores <- as_tibble(pca$x[, 1:2], rownames = "sample") |> left_join(popmap, by = "sample")
+  scores <- as_tibble(pca$x[, 1:2], rownames = "sample") |> 
+    left_join(popmap, by = "sample")
   list(scores = scores, var_exp = var_exp, n_snps = ncol(m))
 }
 
 plot_pca <- function(res, title) {
-  ggplot(res$scores, aes(PC1, PC2, color = pop, label = sample)) +
-    geom_point(size = 3) +
-    geom_text(size = 2.5, vjust = -1, show.legend = FALSE) +
+  ggplot(res$scores, aes(PC1, PC2, color = pop, shape = life_history)) +
+    scale_color_manual(values = c("A"="red",
+                                  "B"="gold",
+                                  "D"="red",
+                                  "E"="gold"))+
+    scale_shape_manual(values = c("Annual"=16,
+                                  "Perennial"=17))+
+    geom_point(size = 2) +
+    geom_hline(yintercept = 0, color = "black", size = .75) +
+    geom_vline(xintercept = 0, color = "black", size = .75) +
     labs(x = paste0("PC1 (", res$var_exp[1], "%)"),
          y = paste0("PC2 (", res$var_exp[2], "%)"),
          color = "Population",
+         shape = "life_history",
          title = title,
          subtitle = paste(res$n_snps, "SNPs")) +
-    theme_minimal()
+    theme(axis.line = element_line(color = "black", linewidth = 0.5),
+      panel.background = element_blank(),
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
+      axis.text = element_blank(),
+      axis.ticks = element_blank(),
+      
+    )
 }
 
 # Run PCA
-pca_all <- run_pca(geno_mat)
+pca_all <- run_pca(geno_matrix)
 plot_pca(pca_all, "Seagrass PCA")
 ggsave("../output/project_output/pca/pca_plot.png", dpi = 300)
 ```
 
+```{r}
+library(LEA)
+library(tidyverse)
+library(vcfR)
+# The package LEA includes the R function snmf() that estimates individual admixture coefficients from the genotypic matrix
+vcf2geno(
+  input.file = "../output/project_output/stacks/populations.snps.vcf",
+  output.file = "../output/project_output/admix/admix.geno"
+)
 
+project <- snmf("../output/project_output/admix/admix.geno", 
+                K = 2, 
+                entropy = TRUE,
+                project = "new")
+K <- 2   # k represents the number of ancestral groups
+
+# Sample names in VCF order (the .geno file keeps this order)
+samples <- colnames(read.vcfR("../output/project_output/stacks/populations.snps.vcf")@gt)[-1]
+
+# Population labels
+pops <- read.delim("../data/raw/project_data/map_LH.txt", header = FALSE,
+                   col.names = c("sample", "pop", "life_history"))
+
+# Ancestry proportions from the best run
+best_run <- which.min(cross.entropy(project, K = K))
+qmat <- Q(project, K = K, run = best_run)
+colnames(qmat) <- paste0("Cluster", 1:K)
+
+df <- as_tibble(qmat) |>
+  mutate(sample = samples) |>
+  left_join(pops, by = "sample") |>
+  filter(!is.na(pop)) |>
+  mutate(group = paste0("Pop ", pop, "\n", life_history)) |>
+  arrange(life_history, pop, sample) |>
+  mutate(idx = row_number()) |>
+  pivot_longer(starts_with("Cluster"), names_to = "cluster", values_to = "prop")
+
+ggplot(df, aes(x = idx, y = prop, fill = cluster)) +
+  geom_col(width = 1) +
+  facet_grid(~ group, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = c("red", "gold")) +
+  scale_y_continuous(expand = c(0, 0)) +
+  labs(x = "Individuals (grouped by population)", y = "Ancestry proportion",
+       fill = "Cluster", title = paste("Ancestry (K =", K, ")")) +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
+        panel.spacing = unit(0.2, "lines"))
+ggsave("../output/project_output/admix/admixture_K3.png", dpi = 300, width = 10, height = 4)
+```
+
+
+## Beautiful graphics code 
+```{r}
+#Read VCF
+vcf <- read.vcfR("../output/project_output/stacks/populations.snps.vcf")
+
+# Extract genotypes (0, 1, 2 = allele count). This step pulls the genotype for every sample from each SNP. The result is a text matrix: rows are SNP's, columns are samples.
+geno_matrix <- extract.gt(vcf, element = "GT")
+
+#this step converts the genotypes in the matrix to numbers. First apply(geno_mat, 2, function(x) applies a function to each column (2 is columns). Then as.numeric converts the text to numbers. strsplit(x, "/") splits each pair of alleles in the genotype. Sum adds the values (0,1,2). na.rm=TRUE ignores missing values inside the sum.
+
+geno_matrix <- apply(geno_matrix, 2, function(x) {
+as.numeric(sapply(strsplit(x, "/"), function(y) sum(as.numeric(y), na.rm = TRUE)))
+})
+
+# Transpose: From SNPS to samples. The t() swaps rows and columns. This is important to PCA output.
+geno_matrix <- t(geno_matrix)
+
+# Population map. read.delim reads a tab separated file.. sep = "\t" says the columns are separated by tabs
+popmap <- read.delim(
+  "../data/raw/project_data/map_LH.txt",
+  header = FALSE,
+  sep = "\t",
+  col.names = c("sample", "pop", "life_history")
+) 
+
+# Defining PCA functions. This step fills each missing genotype with the average SNP value across the samples.   
+impute_mean <- function(m) {
+  apply(m, 2, function(x) { x[is.na(x)] <- mean(x, na.rm = TRUE); x })
+}
+
+# impute_mean(m) fills missing values first. m[, apply(m,2,var)>0, drop = true] takes only SNPs that vary. prcomp runs the PCA and center=TRUE subtracts each SNP's mean. scale=FALSE leaves SNP values unscaled.
+# The next lines finish run_pca by calculating how much variation each PC explains. Var_exp line deals with PC standard deviation and calculates the percentage which is later expressed in the ggplot code with res$var_exp[1]. The result of this code line is a vector that tells you how much of the total genetic variation each PC captures as a percentage. Then the scores item picks out the highest two impact PCs from the pca$x score matrix. as_tibble changes the matrix to a table and rownames moves the names into a new column called sample which is then left joined to our population map. List bundles the results into one table object
+run_pca <- function(m) {
+  m <- impute_mean(m)
+  m <- m[, apply(m, 2, var) > 0, drop = TRUE]
+  pca <- prcomp(m, center = TRUE, scale. = FALSE)
+  var_exp <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+  scores <- as_tibble(pca$x[, 1:2], rownames = "sample") |> 
+    left_join(popmap, by = "sample")
+  list(scores = scores, var_exp = var_exp, n_snps = ncol(m))
+}
+
+plot_pca <- function(res, title) {
+  ggplot(res$scores, aes(PC1, PC2, color = pop)) +
+    scale_color_manual(values = c("A"="red",
+                                  "B"="gold",
+                                  "D"="red",
+                                  "E"="gold"))+
+    geom_point(size = 2) +
+    geom_hline(yintercept = 0, 
+               color = "black", size = .5) +
+    geom_vline(xintercept = 0, 
+               color = "black", size = .5) +
+    xlab(PC1) +
+    ylab(PC2) +
+    theme(axis.line = element_line(color = "black", linewidth = 0.5),
+      panel.background = element_blank(),
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
+      axis.text = element_blank(),
+      axis.ticks = element_blank(),
+      legend.position = "none"
+    )
+}
+
+# Run PCA
+pca_all <- run_pca(geno_matrix)
+plot_pca(pca_all, "Seagrass PCA")
+ggsave("../output/project_output/pca/pca_plot.png", dpi = 300)
+```
+```
 

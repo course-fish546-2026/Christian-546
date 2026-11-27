@@ -1,0 +1,103 @@
+---
+title: "eDNA & Environmental Metabarcoding"
+editor: visual
+---
+First I'm doing a variant analysis on my rad-seq data to compare to the equivilant of negative controls in eDNA samples. I will be looking at variant calls in a blank, duplicate, or known-homozygous sample; strand-bias or depth outliers.
+
+Reading the Header
+```{r}
+lines  <- readLines("../../data/week08/variantanalysis_populations.haps.vcf")
+header <- lines[startsWith(lines, "##")]
+header
+```
+
+Reading the Variant Table
+```{r}
+vcf <- read.delim("../../data/week08/variantanalysis_populations.haps.vcf", comment.char = "",
+                  skip = length(header), check.names = FALSE)
+names(vcf)[1] <- "CHROM"   # was "#CHROM"
+dim(vcf)                   # 2732 SNPs; 164 fixed columns 
+vcf[1:3, 1:10]
+
+samples <- names(vcf)[10:ncol(vcf)]
+popmap  <- read.delim("../../data/week08/variantanalysis_popmap.txt", header = FALSE, col.names = c("sample", "pop", "life history"))
+stopifnot(all(popmap$sample == samples))
+```
+
+Pulling out the Genotype Data
+```{r}
+gt <- sapply(vcf[, samples], function(x) sub(":.*", "", x))
+# Missing genotypes ("./.") have no depth, so they become NA
+dp <- suppressWarnings(sapply(vcf[, samples],
+                              function(x) as.numeric(sub("^[^:]*:([^:]*):.*", "\\1", x))))
+rownames(gt) <- rownames(dp) <- vcf$ID
+table(gt)
+
+# Count ALT alleles per genotype: 0, 1, or 2
+alt <- apply(gt, 2, function(g) c("0/0" = 0, "0/1" = 1, "1/1" = 2)[g])
+rownames(alt) <- vcf$ID
+
+colSums(is.na(alt))   # missing genotypes per sample
+```
+
+SNP Summarization
+```{r}
+snps <- data.frame(
+  id         = vcf$ID,
+  locus      = vcf$CHROM,
+  pos        = vcf$POS,
+  n_called   = rowSums(!is.na(alt)),
+  mean_depth = rowMeans(dp, na.rm = TRUE),
+  alt_freq   = rowSums(alt, na.rm = TRUE) / (2 * rowSums(!is.na(alt)))
+)
+snps$maf <- pmin(snps$alt_freq, 1 - snps$alt_freq)   # minor allele frequency
+summary(snps)
+
+png("../../output/week_8_outputs/maf_histogram.png", width = 8, height = 6, units = "in", res = 300)
+
+hist(snps$maf, breaks = 20, main = "Minor allele frequency", xlab = "MAF")
+
+dev.off()
+
+```
+
+Filtering SNP's
+```{r}
+keep <- snps$n_called >= 145 & snps$maf >= 0.05
+nrow(snps)   # before
+sum(keep)    # after
+table(called_145 = snps$n_called >= 145, maf_05 = snps$maf >= 0.05)
+```
+
+Comparing the populations
+```{r}
+popmap <- read.delim("../../data/week08/variantanalysis_popmap.txt", header = FALSE, sep = "\t",
+                     stringsAsFactors = FALSE)
+names(popmap) <- c("sample", "population", "life_history")
+
+popmap <- popmap[match(colnames(alt), popmap$sample), ]
+is_annual <- popmap$life_history == "Annual"
+table(popmap$life_history)
+
+af <- function(a) rowSums(a, na.rm = TRUE) / (2 * rowSums(!is.na(a)))
+
+filtered$freq_annual   <- af(alt[keep, is_annual])
+filtered$freq_perennial   <- af(alt[keep, !is_annual])
+filtered$freq_diff <- abs(filtered$freq_annual - filtered$freq_perennial)
+filtered <- filtered[order(-filtered$freq_diff), ]
+head(filtered, 10)
+
+png("../../output/week_8_outputs/ALT_allele_frequencies.png", width = 8, height = 6, units = "in", res = 300)
+
+plot(filtered$freq_annual, filtered$freq_perennial, xlim = c(0, 1), ylim = c(0, 1),
+     xlab = "ALT allele frequency, Annual", ylab = "ALT allele frequency, Perennial",
+     pch = 19, col = ifelse(filtered$freq_diff > 0.5, "red", "grey40"))
+abline(0, 1, lty = 2)   # SNPs on this line have the same frequency at both sites
+dev.off()
+
+write.csv(filtered, "../../output/week_8_outputs/snp-summary-filtered.csv", row.names = FALSE)
+sum(filtered$freq_diff > 0.5)
+```
+
+
+

@@ -1,0 +1,40 @@
+---
+title: "Week 08 - eDNA & Environmental Metabarcoding"
+author: "Grant Christian"
+date: 11/27/26
+---
+
+## 1. This week's analysis
+
+[My Variant Analysis Code](../code/practice_codes/08_edna_metabarcoding.qmd)
+
+This analysis used a cutoff of any minor allele frequency below 0.05 and had to be present in at least 145 of the 167 samples. The MAF histogram below shows a high number of SNP's that have very low minor allele frequencies. Removing these gives greater statistical strength to the highly differentiated alleles. After filtering I was left with only 205 alleles that can be seen in the Alt allele frequencies graph. I feel confident in these detections given the vcf shows all my samples having gentoype data and after filtering predictable allele frequencies.
+
+[SNP CSV Summary](../../output/week_8_outputs/snp-sumary-filtered.csv) ![MAF Histogram](../output/week_8_outputs/maf_histogram.png) ![ALT Allele Frequencies](../output/week_8_outputs/ALT_allele_frequencies.png)
+
+## 2. Reflection questions
+
+1.  How does marker choice affect what organisms can be detected?
+
+-   Marker choices affect what is amplified, completely changing the scope of the analysis. For example, 12S markers would be used to amplify sections of mitochondrial rna, which only applies to fish and vertebrates. If you were to choose 16S markers you wouldn't get data on any fish or vertebrate species, you would be getting data from bacteria and archaea.
+
+2.  Why are negative controls essential in eDNA metabarcoding, and what is the equivalent in your own project?
+
+-   Negative controls are essential because it can tell you if there was contamination or not within your samples. Without a negative control you cannt assume there isn't contamination present in all of your water samples. The equivalent step in my project is the variants process. After looking more at my VCF table I feel that I should be filtering some of the SNP's out as the majority of them are not showing up in even 50% of my samples.
+
+3.  What caveat would you include before making a strong ecological claim from read counts?
+
+-   That the ability to make assumptions about abundance is difficult and that without a negative control sample, we cannot be sure that contamination wasn't present. You would also want to include all the information on primers and sequencing databases used so that the result is reproducible to back up your claims.
+
+## 3. Project progress
+
+This week I worked out the code for an admixture plot comparing my populations alongside adjusting the code for my PCA plot which now contains all 200 samples. That pretty much concludes the process of my analysis for my code. [My Updated Script](../code/project_analysis.qmd) ![PCA Plot](../output/project_output/pca/pca_plot.png) ![Admix Plot](../output/project_output/admix/admixture_K3.png)
+
+## 4. Where I'm stuck
+
+I was having issues starting Raven but I opened it in "safe mode" and that has allowed me to regain access.
+
+## 5. Next week
+
+-   Look into filtering my SNP's to represent more of the population
+-   Write a draft of my final project report

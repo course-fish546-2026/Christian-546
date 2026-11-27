@@ -1,0 +1,5 @@
+new("snmfProject", snmfProject.file = "data.snmfProject", projDir = "./", 
+    snmfDir = "data.snmf/", input.file = "data.geno", runs = list(), 
+    K = integer(0), snmfClass.files = logical(0), n = integer(0), 
+    L = integer(0), creationTime = structure(1795472707.04951, class = c("POSIXct", 
+    "POSIXt")))

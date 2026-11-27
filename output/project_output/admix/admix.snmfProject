@@ -1,0 +1,5 @@
+new("snmfProject", snmfProject.file = "admix.snmfProject", projDir = "/home/shared/8TB_HDD_03/grantc21/GitHub/Christian-546/output/project_output/admix/", 
+    snmfDir = "admix.snmf/", input.file = "admix.geno", runs = list(), 
+    K = 2L, snmfClass.files = "K2/run1/admix_r1.2.snmfClass", 
+    n = 155L, L = 7013L, creationTime = structure(1795645264.104, class = c("POSIXct", 
+    "POSIXt")))
