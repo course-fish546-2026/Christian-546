@@ -1,5 +1,5 @@
 new("snmfClass", directory = "K2/run1/", snmfClass.file = "admix_r1.2.snmfClass", 
-    K = 2L, run = 1L, CPU = 1L, seed = 2040927218L, alpha = 10, 
+    K = 2L, run = 1L, CPU = 1L, seed = 1346409931L, alpha = 10, 
     percentage = 0.05, I = 0L, iterations = 200L, entropy = TRUE, 
-    tolerance = 1e-05, crossEntropy = 0.399211835474221, ploidy = 2L, 
+    tolerance = 1e-05, crossEntropy = 0.410666871191973, ploidy = 2L, 
     Q.input.file = "", Q.output.file = "admix_r1.2.Q", G.output.file = "admix_r1.2.G")

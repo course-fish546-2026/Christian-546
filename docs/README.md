@@ -3,7 +3,7 @@ Grant Christian
 Fish 546
 
 Intro
-(information about project study design and importance of understanding eelgrass phenotype plasticity)
+Eelgrass
 
 Methods
 (Description of how samples were collected, processing of samples, and process for sequencing samples. Also include basic information about why specific analyses were chosen for the pipeline)
