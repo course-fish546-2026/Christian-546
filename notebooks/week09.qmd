@@ -1,0 +1,40 @@
+---
+title: "Week 09 — Project Synthesis"
+author: "Grant Christian"
+date: 12/4/26
+---
+
+## 1. This week's analysis
+
+Perennial and Annual Eelgrass are visually differentiated from each other in both a principal component analysis and an admixture plot. This hints at the idea that these populations are genetically differentiated although further statistical analysis is required.
+
+Check my [Finalized Code](../code/project_analysis.qmd) for full changes to SNPfiltR process and edits to the formulation of figures.
+
+## 2. Reflection questions
+
+1.  What is the main biological claim your project can support right now?
+
+-   Biologically I can make the claim that there is genetic differentiation between perennial and annual eelgrass meadows in Willapa Bay, Washington. I can also make the claim that life history variation seems to be a stronger effect than distance when it comes to genetic differentiation of eelgrasses at this study site.
+
+2.  What evidence would make that claim stronger?
+
+-   Involving more advanced statistics such as a pairwise FST test for the four populations or an AMOVA (analysis of molecular variance) test that could give p values to answer the question of is this variance random or something more causative.
+
+3.  What is the most important limitation or caveat?
+
+-   My analysis is only a visual representation and has no statistical support. So any interpretations at this time are merely suggested by the plots.
+
+## 3. Project progress
+
+I finished my [Project Code](../code/project_analysis.qmd) by adding in a filtering step using SNPfilteR and finzlized the production of my plots.
+
+I also completed a [rough draft](../docs/README.md) of my project compendium.
+
+## 4. Where I'm stuck
+
+NA
+
+## 5. Next week
+
+1)  Finalize my compendium
+2)  Fully clean up my repository and update all README.md files
