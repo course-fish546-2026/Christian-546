@@ -19,7 +19,7 @@ I have completed a PCA and Admix plot visually comparing the four reference popu
 | `fish546.Rproj` | RStudio project file. Open it (**File → Open Project…**) every time you start work |
 
 ## Reproducing
-All analysis performed using bash and r. Software packages include: FastP, BWA, Stacks, and SNPfiltR. All final figures can be rerun from line 89 in the project_analysis.qmd file after the trimming, alignment, and vcf creation. 
+All analysis performed using bash and r. Software packages include: FastP, BWA, Stacks, and SNPfiltR. All final figures can be rerun from line 89 in the project_analysis.qmd file after the trimming, alignment, and vcf creation. All steps 
 
 ## Data availability
 
