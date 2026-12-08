@@ -1,6 +1,8 @@
 ---
 title: "Seagrass Genetic Analysis"
 editor: visual
+execute:
+   eval: false
 ---
 
 Code for running all .1 fastq files
@@ -8,6 +10,7 @@ Code for running all .1 fastq files
 Bash basics: 1) Genome="" are variables which store a value (such as a file path) 2) \$Genome or \${Genome} means use that variable (the {} mark where a variable ends) 3) "" keep a value together even if spaces are present
 
 ```{bash}
+
 # Step 1: Setup. Setting variables and directories so that they don't always need to be retyped
 
 GENOME="../data/raw/project_data/Zmarina_668_v2.0.fa"
@@ -59,36 +62,7 @@ done
 
 # INSTEAD OF RUNNING STEP 4 AN D5 RUN REF MAP
 
-# Step 4: Run Gstacks to align samples to the reference genome. -I is where to look for bam files. -M is the reference population map. -O is the output. -S I don't know. -t requests 8 threads
-
-/home/shared/stacks-2.68/gstacks \
-  -I "$ALIGN_DIR" \
-  -M "$POPMAP" \
-  -O "$STACKS_DIR" \
-  -S .1.trimmed.sub.bam \
-  -t 8
-  
-  
-# Step 5: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations (isn't doing anything yet because we only have one population).
-#INSTEAD OF THESE TAGS RUN SNPFILTR INSTEAD
-
-/home/shared/stacks-2.68/populations \
-  -P "$STACKS_DIR" \
-  -M "$POPMAP" \
-  -O "$STACKS_DIR" \
-  -p 4 \
-  --vcf \
-  -t 8
-```
-
-```{bash}
-GENOME="../data/raw/project_data/Zmarina_668_v2.0.fa"
-POPMAP="../data/raw/project_data/map_LH.txt"
-ALIGN_DIR="../output/project_output/bwa"
-STACKS_DIR="../output/project_output/stacks"
-# INSTEAD OF RUNNING STEP 4 AN D5 RUN REF MAP
-
-# Step 4: Run Gstacks to align samples to the reference genome. -I is where to look for bam files. -M is the reference population map. -O is the output. -S I don't know. -t requests 8 threads
+# Step 4: Run Gstacks to align samples to the reference genome. -I is where to look for bam files. -M is the reference population map. -O is the output. -t requests 8 threads
 
 /home/shared/stacks-2.68/gstacks \
   -I "$ALIGN_DIR" \
