@@ -1,12 +1,11 @@
 # <Grant Christian> · FISH 546 project
 
-> I am currently at a working pipeline taking 4 Fastq files to a populationless PCA plot. Designating populations and running more samples are my next steps.
-
+> I have completely the primary analysis and created the figures for use on the compendium. Read the final report in the compendium folder.
 **Course:** FISH 546, Bioinformatics for Environmental Sciences, Autumn 2026 · [course site](https://sr320.github.io/course-fish546-2026/) · [my Project Proposal issue](https://github.com/sr320/course-fish546-2026/issues/<number>)
 
 ## Endpoint
 
-By Week 10 I will have a PCA graph comparing the 4 separate populations of Sea Grass.
+By Week 10 I will have a PCA and Admixture plot comparing the 4 separate populations of Sea Grass.
 
 ## Repository map
 
@@ -21,9 +20,8 @@ By Week 10 I will have a PCA graph comparing the 4 separate populations of Sea G
 | `fish546.Rproj` | RStudio project file. Open it (**File → Open Project…**) every time you start work |
 
 ## Reproducing
-
-<Fill in at the end: platforms used, software and container versions, how to rerun the final figure from raw input.>
+All analysis performed using bash and r. Software packages include: FastP, BWA, Stacks, and SNPfiltR. All final figures can be rerun from line 89 after the trimming, alignment, and vcf creation. 
 
 ## Data availability
 
-The raw FastQ reads came from Bryan Briones Ortiz, a Post-Doc in Lorenz Hauser's lab. They are names NA"Sample Number." Checksums are created as a part of the project code process.
+The raw FastQ reads came from Bryan Briones Ortiz, a Post-Doc in Lorenz Hauser's lab. They are names NA "Sample Number." Checksums are created as a part of the project code process.
