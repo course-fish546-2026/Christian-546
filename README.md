@@ -5,22 +5,21 @@
 
 ## Endpoint
 
-By Week 10 I will have a PCA and Admixture plot comparing the 4 separate populations of Sea Grass.
+I have completed a PCA and Admix plot visually comparing the four reference populations of seagrass. Full code available at code/project_analysis.qmd
 
 ## Repository map
 
 | Path | What |
 |---|---|
 | `code/` | Scripts and functions that turn data into output |
-| `data/raw/` | Raw inputs. **Never committed.** Source and checksums recorded in `data/README.md` |
-| `data/processed/` | Small derived tables that are safe to commit |
-| `output/` | Tables and figures written by code, one subfolder per week (`output/week03/`) |
+| `data/raw/` | Raw inputs for the project. **Never committed.** Source and checksums recorded in `data/README.md` |
+| `output/` | Tables and figures written by code, one subfolder per week except for weeks 3, 7, and 9. Week 3 was transformed into project.analysis.qmd, and weeks 7 and 9 had no formal output analysis (`output/week03/`) |
 | `notebooks/` | One Quarto entry per week: `week01.qmd`, `week02.qmd`, … (start from `_template.qmd`) |
-| `docs/` | Final report |
+| `compendium/` | Final compendium |
 | `fish546.Rproj` | RStudio project file. Open it (**File → Open Project…**) every time you start work |
 
 ## Reproducing
-All analysis performed using bash and r. Software packages include: FastP, BWA, Stacks, and SNPfiltR. All final figures can be rerun from line 89 after the trimming, alignment, and vcf creation. 
+All analysis performed using bash and r. Software packages include: FastP, BWA, Stacks, and SNPfiltR. All final figures can be rerun from line 89 in the project_analysis.qmd file after the trimming, alignment, and vcf creation. 
 
 ## Data availability
 
