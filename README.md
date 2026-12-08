@@ -23,4 +23,4 @@ All analysis performed using bash and r. Software packages include: FastP, BWA, 
 
 ## Data availability
 
-The raw FastQ reads came from Bryan Briones Ortiz, a Post-Doc in Lorenz Hauser's lab. They are names NA "Sample Number." Checksums are created as a part of the project code process.
+The raw FastQ reads came from Dr. Bryan Briones Ortiz, a Post-Doc in Lorenz Hauser's lab. They are named NA "Sample Number." Checksums are created as a part of the project code process.
