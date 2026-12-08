@@ -1,0 +1,282 @@
+---
+title: "Seagrass Genetic Analysis"
+editor: visual
+---
+
+Code for running all .1 fastq files
+
+Bash basics: 1) Genome="" are variables which store a value (such as a file path) 2) \$Genome or \${Genome} means use that variable (the {} mark where a variable ends) 3) "" keep a value together even if spaces are present
+
+```{bash}
+# Step 1: Setup. Setting variables and directories so that they don't always need to be retyped
+
+GENOME="../data/raw/project_data/Zmarina_668_v2.0.fa"
+POPMAP="../data/raw/project_data/map_LH.txt"
+RAW_DIR="../data/raw/project_data/fastq_reads"
+TRIM_DIR="../data/raw/project_data/trimmed"
+ALIGN_DIR="../output/project_output/bwa"
+STACKS_DIR="../output/project_output/stacks"
+
+
+#mkdir makes a new directory while -p makes it so that there is no problem if that folder already exists
+
+mkdir -p ${TRIM_DIR}
+mkdir -p ${ALIGN_DIR}
+mkdir -p ${STACKS_DIR}
+
+# Step 2: Trimming and Alignment done in parallel for all 4 samples. Processes are using BWA and Samtools
+
+#this step starts the beginning of a function. In this instance process_sample() tells how the processing of one sample will occur. $1 is the first value given to the function. Local makes the sample temporary to this specific function.
+
+process_sample() {
+  local sample=$1
+  
+## Trimming with fastp. The -f 6 trims the first 6 base pairs which were the rad sites. -i and -o are inputs and outputs. The output at this stage is a trimmed.fq file. We call upon fastp with an absolute path from the bioinformatics container on Raven
+
+  /home/shared/fastp \
+    -f 6 \
+    -i "$RAW_DIR/${sample}.1.fq" \
+    -o "$TRIM_DIR/${sample}.1.trimmed.fq"
+  
+## Align with BWA and convert to BAM. This step also filters by mapping quality, sorts, and indexes. -R supplies read-group information (ID + Sample Name). -t uses 2 threads. $GENOME is the reference genome. $"TRIM_DIR/${sample}.1.trimmed.fq" is the input of the trimmed files.
+
+#there are various | symbols that take an output from a step above and put it into the next step. -b specifies the output as a bam file. -q 30 sorts for only reads with a phred score of 30 or better. Finally the samtools index function creates an index for the sorted BAM files. This allows later genomic tools to access genomic regions. } is the end of the function started above. This function completes each sample one at a time. 
+
+  bwa mem -R "@RG\tID:${sample}\tSM:${sample}" -t 8 \
+  "$GENOME" "$TRIM_DIR/${sample}.1.trimmed.fq" \
+    | samtools view -b -q 30 \
+    | samtools sort -@ 2 -o $ALIGN_DIR/${sample}.1.trimmed.sub.bam
+  
+  samtools index ${ALIGN_DIR}/${sample}.1.trimmed.sub.bam
+}
+
+#while the process_sample() loop above tells bash how to process each sample, the command below follows the instructions above for each sample. It finds each .1.fq file in the $RAW_DIR and assigns its path to fq. basename removes the directory path and the specified .1.fq ending (../data/raw/project_data/fastq_reads/NA0106.1.fq becomes NA0106). $(basename "$fq" .1.fq) means run the command inside the parentheses and use its output here. process_sample "$sample" applies the loop above to each sample. After running each sample 1 by 1 done ends the loop
+
+for fq in "$RAW_DIR"/*.1.fq; do
+  sample=$(basename "$fq" .1.fq)
+  process_sample "$sample"
+done
+
+# INSTEAD OF RUNNING STEP 4 AN D5 RUN REF MAP
+
+# Step 4: Run Gstacks to align samples to the reference genome. -I is where to look for bam files. -M is the reference population map. -O is the output. -S I don't know. -t requests 8 threads
+
+/home/shared/stacks-2.68/gstacks \
+  -I "$ALIGN_DIR" \
+  -M "$POPMAP" \
+  -O "$STACKS_DIR" \
+  -S .1.trimmed.sub.bam \
+  -t 8
+  
+  
+# Step 5: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations (isn't doing anything yet because we only have one population).
+#INSTEAD OF THESE TAGS RUN SNPFILTR INSTEAD
+
+/home/shared/stacks-2.68/populations \
+  -P "$STACKS_DIR" \
+  -M "$POPMAP" \
+  -O "$STACKS_DIR" \
+  -p 4 \
+  --vcf \
+  -t 8
+```
+
+```{bash}
+GENOME="../data/raw/project_data/Zmarina_668_v2.0.fa"
+POPMAP="../data/raw/project_data/map_LH.txt"
+ALIGN_DIR="../output/project_output/bwa"
+STACKS_DIR="../output/project_output/stacks"
+# INSTEAD OF RUNNING STEP 4 AN D5 RUN REF MAP
+
+# Step 4: Run Gstacks to align samples to the reference genome. -I is where to look for bam files. -M is the reference population map. -O is the output. -S I don't know. -t requests 8 threads
+
+/home/shared/stacks-2.68/gstacks \
+  -I "$ALIGN_DIR" \
+  -M "$POPMAP" \
+  -O "$STACKS_DIR" \
+  -S .1.trimmed.sub.bam \
+  -t 8
+  
+  
+# Step 5: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations (isn't doing anything yet because we only have one population).
+#INSTEAD OF THESE TAGS RUN SNPFILTR INSTEAD
+
+/home/shared/stacks-2.68/populations \
+  -P "$STACKS_DIR" \
+  -M "$POPMAP" \
+  -O "$STACKS_DIR" \
+  -p 4 \
+  --vcf \
+  -t 8
+```
+
+Working with SNPfiltr to clean up vcf file
+
+```{r}
+install.packages("SNPfiltR")
+library(SNPfiltR)
+```
+
+Filtering out low depth and poor quality reads
+
+```{r}
+library(vcfR)
+vcfR <- read.vcfR("../output/project_output/stacks/populations.snps.vcf")
+hard_filter(vcfR = vcfR)
+vcfR<-hard_filter(vcfR=vcfR, depth = 5, gq = 30) #filtering for minimum depth of 5 and quality of 30
+# 23.26% of genotypes fall below a read depth of 5 and were converted to NA
+# 3.8% of genotypes fall below a genotype quality of 30 and were converted to NA
+```
+
+```{r}
+library(vcfR)
+vcfR<-filter_allele_balance(vcfR) #filtering allelic balance to be between 25-75%
+#11.54% of het genotypes (1.29% of all genotypes) fall outside of 0.25 - 0.75 allele balance ratio and were converted to NA
+max_depth(vcfR) #looking at depth of individual snps 
+vcfR<-max_depth(vcfR, maxdepth = 125) #too mcuh depth is indicative of paralogous loci or poorly mapped loci
+vcfR::write.vcf(vcfR, "../output/project_output/populations.snps.filtered.vcf.gz")
+```
+
+install packages for pca
+
+```{r}
+library(tidyverse)
+library(vcfR)
+```
+
+Unzip the gz file
+
+```{bash}
+gzip -dk ../output/project_output/populations.snps.filtered.vcf.gz
+```
+
+Now to produce the PCA chart
+
+```{r}
+#Read VCF
+vcf <- read.vcfR("../output/project_output/populations.snps.filtered.vcf")
+
+# Extract genotypes (0, 1, 2 = allele count). This step pulls the genotype for every sample from each SNP. The result is a text matrix: rows are SNP's, columns are samples.
+geno_matrix <- extract.gt(vcf, element = "GT")
+
+#this step converts the genotypes in the matrix to numbers. First apply(geno_mat, 2, function(x) applies a function to each column (2 is columns). Then as.numeric converts the text to numbers. strsplit(x, "/") splits each pair of alleles in the genotype. Sum adds the values (0,1,2). na.rm=TRUE ignores missing values inside the sum.
+
+geno_matrix <- apply(geno_matrix, 2, function(x) {
+as.numeric(sapply(strsplit(x, "/"), function(y) sum(as.numeric(y), na.rm = TRUE)))
+})
+
+# Transpose: From SNPS to samples. The t() swaps rows and columns. This is important to PCA output.
+geno_matrix <- t(geno_matrix)
+
+# Population map. read.delim reads a tab separated file.. sep = "\t" says the columns are separated by tabs
+popmap <- read.delim(
+  "../data/raw/project_data/map_LH.txt",
+  header = FALSE,
+  sep = "\t",
+  col.names = c("sample", "pop", "life_history")
+) 
+
+# Defining PCA functions. This step fills each missing genotype with the average SNP value across the samples.   
+impute_mean <- function(m) {
+  apply(m, 2, function(x) { x[is.na(x)] <- mean(x, na.rm = TRUE); x })
+}
+
+# impute_mean(m) fills missing values first. m[, apply(m,2,var)>0, drop = true] takes only SNPs that vary. prcomp runs the PCA and center=TRUE subtracts each SNP's mean. scale=FALSE leaves SNP values unscaled.
+# The next lines finish run_pca by calculating how much variation each PC explains. Var_exp line deals with PC standard deviation and calculates the percentage which is later expressed in the ggplot code with res$var_exp[1]. The result of this code line is a vector that tells you how much of the total genetic variation each PC captures as a percentage. Then the scores item picks out the highest two impact PCs from the pca$x score matrix. as_tibble changes the matrix to a table and rownames moves the names into a new column called sample which is then left joined to our population map. List bundles the results into one table object
+run_pca <- function(m) {
+  m <- impute_mean(m)
+  m <- m[, apply(m, 2, var) > 0, drop = TRUE]
+  pca <- prcomp(m, center = TRUE, scale. = FALSE)
+  var_exp <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+  scores <- as_tibble(pca$x[, 1:2], rownames = "sample") |> 
+    left_join(popmap, by = "sample")
+  list(scores = scores, var_exp = var_exp, n_snps = ncol(m))
+}
+
+plot_pca <- function(res, title) {
+  ggplot(res$scores, aes(PC1, PC2, color = pop, shape = life_history)) +
+    scale_color_manual(values = c("A"="#0237d5",
+                                  "B"="#ed173e",
+                                  "D"="#0237d5",
+                                  "E"="#ed173e"))+
+    scale_shape_manual(name = "Life History", values = c("Annual"=16,
+                                  "Perennial"=17))+
+    geom_point(size = 2) +
+    geom_hline(yintercept = 0, color = "black", size = .75) +
+    geom_vline(xintercept = 0, color = "black", size = .75) +
+    labs(x = paste0("PC1 (", res$var_exp[1], "%)"),
+         y = paste0("PC2 (", res$var_exp[2], "%)"),
+         color = "Population",
+         shape = "life_history",
+         title = title,
+         subtitle = paste(res$n_snps, "SNPs")) +
+    theme(axis.line = element_line(color = "black", linewidth = 0.5),
+      panel.background = element_blank(),
+      panel.grid.major = element_blank(),
+      panel.grid.minor = element_blank(),
+      axis.text = element_blank(),
+      axis.ticks = element_blank()
+    )
+}
+
+# Run PCA
+pca_all <- run_pca(geno_matrix)
+plot_pca(pca_all, "Seagrass PCA")
+ggsave("../output/project_output/pca/pca_plot.png", dpi = 300)
+```
+
+```{r}
+library(LEA)
+library(tidyverse)
+library(vcfR)
+# The package LEA includes the R function snmf() that estimates individual admixture coefficients from the genotypic matrix
+vcf2geno(
+  input.file = "../output/project_output/populations.snps.filtered.vcf",
+  output.file = "../output/project_output/admix/admix.geno"
+)
+
+project <- snmf("../output/project_output/admix/admix.geno", 
+                K = 2, 
+                entropy = TRUE,
+                project = "new")
+K <- 2   # k represents the number of ancestral groups
+
+# Sample names in VCF order (the .geno file keeps this order)
+samples <- colnames(read.vcfR("../output/project_output/populations.snps.filtered.vcf")@gt)[-1]
+
+# Population labels
+pops <- read.delim("../data/raw/project_data/map_LH.txt", header = FALSE,
+                   col.names = c("sample", "pop", "life_history"))
+
+# Ancestry proportions from the best run
+best_run <- which.min(cross.entropy(project, K = K))
+qmat <- Q(project, K = K, run = best_run)
+colnames(qmat) <- paste0("Cluster", 1:K)
+
+df <- as_tibble(qmat) |>
+  mutate(sample = samples) |>
+  left_join(pops, by = "sample") |>
+  filter(!is.na(pop)) |>
+  mutate(group = paste0("Pop ", pop, "\n", life_history)) |>
+  arrange(life_history, pop, sample) |>
+  mutate(idx = row_number()) |>
+  pivot_longer(starts_with("Cluster"), names_to = "cluster", values_to = "prop")
+
+ggplot(df, aes(x = idx, y = prop, fill = cluster)) +
+  geom_col(width = 1) +
+  facet_grid(~ group, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = c("#0237d5", "#ed173e")) +
+  scale_y_continuous(expand = c(0, 0)) +
+  labs(x = "Individuals (grouped by population)", y = "Ancestry proportion",
+       fill = "Cluster", title = paste("Ancestry (K =", K, ")")) +
+  theme_minimal() +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
+        panel.spacing = unit(0.2, "lines"))
+ggsave("../output/project_output/admix/admixture_K3.png", dpi = 300, width = 10, height = 4)
+```
+
+```{r}
+library(vcfR)
+vcf <- read.vcfR("../output/project_output/populations.snps.filtered.vcf")
+length(colnames(vcf@gt)) - 1
+```
