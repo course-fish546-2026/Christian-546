@@ -53,17 +53,42 @@ Raw sequences were first trimmed using Fastp and aligned to a published referenc
 |     bwa mem -R "@RG\tID:${sample}\tSM:${sample}" -t 8\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     "$GENOME" "$TRIM_DIR/\${sample}.1.trimmed.fq"\\
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 |     samtools view -b -q 30\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     samtools sort -\@ 2 -o $ALIGN_DIR/${sample}.1.trimmed.sub.bam
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 
 |     samtools index ${ALIGN_DIR}/${sample}.1.trimmed.sub.bam
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 
@@ -76,19 +101,49 @@ Specifically, gstacks was used to build variant calls and populations was used t
 |     /home/shared/stacks-2.68/gstacks\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     -I "\$ALIGN_DIR" \\
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 |      -M "\$POPMAP"\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     -O "\$STACKS_DIR"\\
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 |     -S .1.trimmed.sub.bam\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     -t 8
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 
@@ -97,22 +152,57 @@ Specifically, gstacks was used to build variant calls and populations was used t
 |     /home/shared/stacks-2.68/populations\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     -P "\$STACKS_DIR" \\
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 |     -M "\$POPMAP"\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     -O "\$STACKS_DIR"\\
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 |     -p 4\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     --vcf\\
 | 
 | 
+| 
+| 
+| 
+| 
+| 
 |     -t 8
+| 
+| 
+| 
+| 
+| 
 | 
 | 
 
@@ -122,7 +212,17 @@ These SNPs were then further quality-controlled utilizing SNPfiltR to remove poo
 
 |     library(vcfR) vcfR \<- read.vcfR("../output/project_output/stacks/populations.snps.vcf")
 | 
+| 
+| 
+| 
+| 
+| 
 |     hard_filter(vcfR = vcfR) vcfR\<-hard_filter(vcfR=vcfR, \| \| depth = 5, gq = 30)
+| 
+| 
+| 
+| 
+| 
 | 
 
 Visual analyses were performed in R utilizing the packages vcFR and LEA.
@@ -151,6 +251,7 @@ Each vertical bar represents a sample, and the colors represent the estimated pr
 The aim of this report was to visualize genetic differentiation between co-occurring perennial and annual seagrass meadows in Willapa Bay, Washington.
 Our findings showed visual differences in ancestry and fine-scale genetic adaptive differentiation between the two life history strategies.
 These visualizations provide evidence that, even in close proximity, annual and perennial plants genetically group based upon life history instead of spacial relationship.
+This is likely due to local adaptation to micro environments throughout the bay, supported by Dr Briones Ortiz's field observations of annual plants displaying higher survival rates than perennial plants in areas with more disturbance.
 If proven by more rigorous statistical analysis, this differentiation will prove important for eelgrass management efforts aimed towards building resilience to changing oceanographic conditions.
 Next steps include conducting statistical tests to quantify the genetic differences between the two groups and expand the scope of the project to more sites in differing locations along the coast for a more robust and representative analysis.
 
