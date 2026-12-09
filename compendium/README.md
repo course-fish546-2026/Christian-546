@@ -33,7 +33,8 @@ Sites A and B were chosen in the northern area of the estuary mouth and represen
 Sites D and E were chosen approximately 12km to the south and are also both a perennial and annual bed about 200m apart.
 50 samples were collected from each site and prepared for analysis (Briones Ortiz 2026).
 
-![](../output/project_output/Willapa%20Bay%20Map%20Bioinformatics.png)Figure 1.
+![](images/Willapa%20Bay%20Map%20Bioinformatics.png)
+
 Map of sampling locations in Willapa Bay.
 Study sites were categorized as perennial or annual based upon the reproductive status of the eelgrass at that site.
 Map data from the U.S.
@@ -52,44 +53,13 @@ Raw sequences were first trimmed using Fastp and aligned to a published referenc
 
 |     bwa mem -R "@RG\tID:${sample}\tSM:${sample}" -t 8\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     "$GENOME" "$TRIM_DIR/\${sample}.1.trimmed.fq"\\
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 |     samtools view -b -q 30\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     samtools sort -\@ 2 -o $ALIGN_DIR/${sample}.1.trimmed.sub.bam
 | 
-| 
-| 
-| 
-| 
-| 
-| 
-
 |     samtools index ${ALIGN_DIR}/${sample}.1.trimmed.sub.bam
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 
 Indexing of the BAM files produced by BWA was done using SAMtools.
@@ -100,132 +70,47 @@ Specifically, gstacks was used to build variant calls and populations was used t
 
 |     /home/shared/stacks-2.68/gstacks\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     -I "\$ALIGN_DIR" \\
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 |      -M "\$POPMAP"\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     -O "\$STACKS_DIR"\\
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 |     -S .1.trimmed.sub.bam\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     -t 8
 | 
 | 
+| *Step 4: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations*
 | 
-| 
-| 
-| 
-| 
-
-*Step 4: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations*
-
 |     /home/shared/stacks-2.68/populations\\
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 |     -P "\$STACKS_DIR" \\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     -M "\$POPMAP"\\
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 |     -O "\$STACKS_DIR"\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     -p 4\\
 | 
-| 
-| 
-| 
-| 
-| 
-| 
 |     --vcf\\
-| 
-| 
-| 
-| 
-| 
-| 
 | 
 |     -t 8
 | 
 | 
+| These SNPs were then further quality-controlled utilizing SNPfiltR to remove poor reads and filter for allelic balance.
 | 
-| 
-| 
-| 
-| 
-
-These SNPs were then further quality-controlled utilizing SNPfiltR to remove poor reads and filter for allelic balance.
 
 *Step 5: Filtering using SNPfiltR. Filtering for minimum depth of 5 and quality of 30. 23.26% of genotypes fall below a read depth of 5 and were converted to NA. 3.8% of genotypes fall below a genotype quality of 30 and were converted to NA*
 
 |     library(vcfR) vcfR \<- read.vcfR("../output/project_output/stacks/populations.snps.vcf")
 | 
-| 
-| 
-| 
-| 
-| 
 |     hard_filter(vcfR = vcfR) vcfR\<-hard_filter(vcfR=vcfR, \| \| depth = 5, gq = 30)
 | 
 | 
+| Visual analyses were performed in R utilizing the packages vcFR and LEA.
 | 
 | 
-| 
-| 
-
-Visual analyses were performed in R utilizing the packages vcFR and LEA.
 
 **Results**
 

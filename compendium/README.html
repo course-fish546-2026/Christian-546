@@ -82,7 +82,8 @@ window.Quarto = {
 <p>Spatial structure of eelgrass along the Pacific coast of the United States shows distinct genetic differentiation based upon limited gene flow and local adaptation (Yu et al.&nbsp;2023). Long distance gene flow could be achieved through rafting plants, but dispersal of both asexual and sexually reproducing plants (through horizontal shoot growth or seeds) see patterns of dispersion across meters as opposed to kilometers with regard to the parents’ location (Hosokawa et al.&nbsp;2015). This limited gene flow is exacerbated by the increased geographical complexity found along the coast of Washington in semi enclosed bays and estuaries. Better understanding of the genetic structure differentiation of eelgrass in these bays and estuaries could provide real benefits to conservation efforts aimed at increasing eelgrass resilience to climate change (Briones Ortiz et al.&nbsp;2025). Specifically, managers could better restore meadows by matching life history strategies as evidence of local adaptation. This report aims to provide preliminary analysis to visualize genetic differentiation between annual and perennial plants in the semi enclosed Willapa Bay along the Washington Coast.</p>
 <p><strong>Methods</strong></p>
 <p>Eelgrass samples were collected by Dr.&nbsp;Bryan Briones Ortiz as a part of his PhD dissertation at the University of Washington. Data for analysis were collected from four sites within Willapa Bay, Washington. Sites A and B were chosen in the northern area of the estuary mouth and represent an annual and perennial bed about 200 m apart. Sites D and E were chosen approximately 12km to the south and are also both a perennial and annual bed about 200m apart. 50 samples were collected from each site and prepared for analysis (Briones Ortiz 2026).</p>
-<p><img src="../output/project_output/Willapa%20Bay%20Map%20Bioinformatics.png" class="img-fluid">Figure 1. Map of sampling locations in Willapa Bay. Study sites were categorized as perennial or annual based upon the reproductive status of the eelgrass at that site. Map data from the U.S. Census Bureau.</p>
+<p><img src="images/Willapa%20Bay%20Map%20Bioinformatics.png" class="img-fluid"></p>
+<p>Map of sampling locations in Willapa Bay. Study sites were categorized as perennial or annual based upon the reproductive status of the eelgrass at that site. Map data from the U.S. Census Bureau.</p>
 <p>The following process for processing samples is from his dissertation: “High molecular DNA was extracted using the DNeast Plant Pro Kit (Qiagen Inc., Valencia, CA, USA). A TissueLyser II (Qiagen Inc., Valencia, CA, USA) was used to homogenize frozen tissues immediately before DNA extraction. DNA quality was assessed using gel electrophoresis and the DNA concentrations for each sample were determined using a Qubit 76 4000 Fluorometer (ThermoFisher Scientific). Genomic libraries were constructed for restriction-site associated DNA sequencing (RAD-seq) (Ali et al., 2016) with the restriction enzyme Sbf1. The quality of libraries and fragment sizes were evaluated using gel electrophoresis and a Bioanalyzer (Agilent). The genomic libraries were sequenced using the Illumina NovaSeq 4000 (Northwest Genomics) and NovaSeq SP (Genewiz) platforms with 150 bp paired-end settings (Briones Ortiz 2026).”</p>
 <p>Following the acquisition of FastQ files from Brian, SNP genotyping and filtering was conducted to produce visual analyses. Raw sequences were first trimmed using Fastp and aligned to a published reference genome of <em>Zostera marina</em> using BWA.</p>
 <p><em>Step 1: Trimming with fastp. The -f 6 trims the first 6 base pairs which were the rad sites. -i and -o are inputs and outputs.</em>)</p>
@@ -90,74 +91,63 @@ window.Quarto = {
 <p><em>Step 2: Align with BWA and convert to BAM. -R supplies read-group information (ID + Sample Name). -t uses 2 threads. -b specifies the output as a bam file. -q 30 sorts for only reads with a phred score of 30 or better. Finally the samtools index function creates an index for the sorted BAM files.</em></p>
 <div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;bwa mem -R “<span class="citation" data-cites="RG">@RG</span>:<span class="math inline">\({sample}\tSM:\)</span>{sample}” -t 8\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;“<span class="math inline">\(GENOME" "\)</span>TRIM_DIR/${sample}.1.trimmed.fq”\<br>
-<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;samtools view -b -q 30\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;samtools sort -@ 2 -o <span class="math inline">\(ALIGN_DIR/\)</span>{sample}.1.trimmed.sub.bam<br>
 <br>
-</div>
-<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;samtools index <span class="math inline">\({ALIGN_DIR}/\)</span>{sample}.1.trimmed.sub.bam<br>
-<br>
+&nbsp;&nbsp;&nbsp;&nbsp;samtools index <span class="math inline">\({ALIGN_DIR}/\)</span>{sample}.1.trimmed.sub.bam<br>
 </div>
 <p>Indexing of the BAM files produced by BWA was done using SAMtools. Sequence files were then processed using STACKS. Specifically, gstacks was used to build variant calls and populations was used to group samples by population based upon a reference library.</p>
 <p><em>Step 3: Run Gstacks to align samples to the reference genome. -I is where to look for bam files. -M is the reference population map. -O is the output. -t requests 8 threads</em></p>
 <div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;/home/shared/stacks-2.68/gstacks\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;-I “$ALIGN_DIR” \<br>
-<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-M “$POPMAP”\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;-O “$STACKS_DIR”\<br>
-<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;-S .1.trimmed.sub.bam\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;-t 8<br>
 <br>
-</div>
-<p><em>Step 4: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations</em></p>
-<div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;/home/shared/stacks-2.68/populations\<br>
 <br>
+<em>Step 4: Run Populations (filtering and finalizing). -P points to stacks output directory. -M is the popmap used. -O is the output. -p filters for locuses that are in 4 populations</em><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;/home/shared/stacks-2.68/populations\<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;-P “$STACKS_DIR” \<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;-M “$POPMAP”\<br>
-<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;-O “$STACKS_DIR”\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;-p 4\<br>
-<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;–vcf\<br>
 <br>
-<br>
 &nbsp;&nbsp;&nbsp;&nbsp;-t 8<br>
 <br>
+<br>
+These SNPs were then further quality-controlled utilizing SNPfiltR to remove poor reads and filter for allelic balance.<br>
 </div>
-<p>These SNPs were then further quality-controlled utilizing SNPfiltR to remove poor reads and filter for allelic balance.</p>
 <p><em>Step 5: Filtering using SNPfiltR. Filtering for minimum depth of 5 and quality of 30. 23.26% of genotypes fall below a read depth of 5 and were converted to NA. 3.8% of genotypes fall below a genotype quality of 30 and were converted to NA</em></p>
 <div class="line-block">&nbsp;&nbsp;&nbsp;&nbsp;library(vcfR) vcfR &lt;- read.vcfR(“../output/project_output/stacks/populations.snps.vcf”)<br>
 <br>
 &nbsp;&nbsp;&nbsp;&nbsp;hard_filter(vcfR = vcfR) vcfR&lt;-hard_filter(vcfR=vcfR, | | depth = 5, gq = 30)<br>
+<br>
+<br>
+Visual analyses were performed in R utilizing the packages vcFR and LEA.<br>
+<br>
 </div>
-<p>Visual analyses were performed in R utilizing the packages vcFR and LEA.</p>
 <p><strong>Results</strong></p>
 <p>Some samples were unsuccessfully sequenced and had to be removed from the analysis. After removing these corrupted files, the sample size shrank from 200 to 155. Filtering using SNPfiltR dropped the SNPs used in the analysis from 7026 to 3020. These SNPs were then plotted in a principal component graph and an admixture plot to visualize genetic differentiation between the sample sites. Fig 2 shows some grouping by life history that could be indicative of genetic differentiation between perennial and annual life histories, but there are several perennial outliers that group more closely with annual plants. Fig 3 clearly shows genetic lineage differences between perennial and annual samples, with annual plants grouping with cluster 2 and perennial plants with cluster 1.</p>
 <p><img src="../output/project_output/pca/pca_plot.png" class="img-fluid">Figure 2. Principal component analysis of 3020 SNP genotypes from 155 eelgrass samples collected from Willapa Bay, Washington. Each point represents one sample. PC1 and PC2 explain 5.3% and 4.2% of the genetic variation respectively.</p>
 <p><img src="../output/project_output/admix/admixture_K3.png" class="img-fluid">Figure 3. Admixture plot analysis based on 3020 SNPs from 155 eelgrass samples collected in Willapa Bay, Washington. Analysis conducted with sNMF in LEA where K=2. Each vertical bar represents a sample, and the colors represent the estimated proportion of ancestry assigned from each of the two genetic clusters.</p>
 <p><strong>Discussion</strong></p>
-<p>The aim of this report was to visualize genetic differentiation between co-occurring perennial and annual seagrass meadows in Willapa Bay, Washington. Our findings showed visual differences in ancestry and fine-scale genetic adaptive differentiation between the two life history strategies. These visualizations provide evidence that, even in close proximity, annual and perennial plants genetically group based upon life history instead of spacial relationship. If proven by more rigorous statistical analysis, this differentiation will prove important for eelgrass management efforts aimed towards building resilience to changing oceanographic conditions. Next steps include conducting statistical tests to quantify the genetic differences between the two groups and expand the scope of the project to more sites in differing locations along the coast for a more robust and representative analysis.</p>
+<p>The aim of this report was to visualize genetic differentiation between co-occurring perennial and annual seagrass meadows in Willapa Bay, Washington. Our findings showed visual differences in ancestry and fine-scale genetic adaptive differentiation between the two life history strategies. These visualizations provide evidence that, even in close proximity, annual and perennial plants genetically group based upon life history instead of spacial relationship. This is likely due to local adaptation to micro environments throughout the bay, supported by Dr Briones Ortiz’s field observations of annual plants displaying higher survival rates than perennial plants in areas with more disturbance. If proven by more rigorous statistical analysis, this differentiation will prove important for eelgrass management efforts aimed towards building resilience to changing oceanographic conditions. Next steps include conducting statistical tests to quantify the genetic differences between the two groups and expand the scope of the project to more sites in differing locations along the coast for a more robust and representative analysis.</p>
 <p><strong>References</strong></p>
 <p>Briones Ortiz, B. A. 2026. Evolution of Population Structure and Life History Types in Eelgrass (Zostera marina). PhD Thesis.</p>
 <p>Briones Ortiz, B. A., F. C. Boardman, J. L. Ruesink, and K. A. Naish. 2025. Adaptive Genetic Differentiation Between Spatially Proximate Annual and Perennial Life History Types of a Marine Foundation Species. Molecular Ecology 34(8):e17730.</p>
