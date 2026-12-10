@@ -7,6 +7,8 @@
 
 I have completed a PCA and Admix plot visually comparing the four reference populations of seagrass. Full code available at code/project_analysis.qmd
 
+Read my compendium here: https://course-fish546-2026.github.io/Christian-546/compendium/README.html
+
 ## Repository map
 
 | Path | What |
