@@ -1,0 +1,28 @@
+---
+title: "Week 10 — The Last Mile"
+author: "Grant Christian"
+date: 12/11/26
+---
+
+## 1. This week's analysis
+NA
+
+## 2. Reflection questions
+1. What is the strongest result from your project?
+- The strongest result from this project is a clear genetic grouping by life history as opposed to spatial relationships. This is illustrated with the created PCA and Admix plots. 
+
+2. What would you do next with four more weeks?
+- I would like to do statistical tests to test the strength of the correlation to back up the preliminary visual analyses. I would also be interested in continuing to play with the filtering steps to see how that changes my correlations.
+
+3. Which part of your workflow is most reproducible, and which is least?
+- The most reproducible portion of the workflow is the creation of figures from vcf files, and the least reproducible is my intitial aligning from Fastq to BAM files. As the process relied on specific variables which would need to be changed for other analyses. 
+
+
+## 3. Project progress
+I finished my compendium and organized my final repository.
+
+## 4. Where I'm stuck
+NA
+
+## 5. Next week
+NA
